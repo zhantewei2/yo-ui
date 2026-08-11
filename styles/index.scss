@@ -1,0 +1,19 @@
+@use "../new-core-style/lib/main" as *;
+@use "_easing" as *;
+@use "_theme-vars" as *;
+@use "_vars" as *;
+@use "_css-vars" as *;
+@use "_mixins" as *;
+
+@use "animation";
+@use "btn";
+@use "modal";
+@use "dropdown";
+@use "tooltip";
+@use "img";
+@use "wave";
+@use "componentUtils";
+@use "miniTool";
+@use "switchDown";
+@use "self";
+@use "component/footerPlate";

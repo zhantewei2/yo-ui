@@ -1,0 +1,28 @@
+@use "./md-vars" as *;
+
+//md的图片使用保持占用整行
+.yo-md-img-line{
+  margin-top: mdSpace(1);
+  margin-bottom: mdSpace(1);
+}
+.yo-md-img-container{
+  display: inline-block;
+  border-radius: $md-radius;
+  vertical-align: bottom;
+  min-width: $md-img-min-l;
+  min-height: $md-img-min-l;
+  background: $md-img-bg;
+  &._error{
+    background-image: svg-load("md/md-img-error.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: $md-img-err-l $md-img-err-l;
+  }
+}
+.yo-md-img{
+  min-width: $md-img-min-l;
+  min-height: $md-img-min-l;
+  background: $md-img-bg;
+  border-radius: $md-radius;
+  float: left;
+}

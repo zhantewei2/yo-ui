@@ -1,0 +1,70 @@
+@use "sass:map";
+@use "../_mixins" as util;
+
+
+
+.yo-footer-plate{
+  box-sizing: border-box;
+  position: fixed;
+  z-index: map.get(util.$yo-indexes,"footerPlate");
+  padding: .8rem;
+  ._header{
+    text-align: center;
+    padding: .5rem 0;
+  }
+  ._header-placeholder{
+    height: 1rem;
+    min-height: 1rem;
+  }
+  @include util.PlateBg();
+  @include util.ScreenMobile(){
+    bottom: 0;
+    left:0;
+    width: 100%;
+    border-radius: util.$plate-radius util.$plate-radius 0 0;
+  }
+  @include util.ScreenPc(){
+    bottom: .5rem;
+    border-radius: util.$plate-radius;
+    min-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid var(--color-after-border);
+    @include util.PlateShadow();
+  }
+}
+
+.yo-plate-icon{
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  font-size: var(--size-medium);
+  @if util.$yo-brand != "vw_anhui"{
+    color: var(--color-font-white);
+    background: var(--color-primary);
+  }@else {
+    background: var(--color-bg2);
+  }
+  @include util.SachetTransition();
+  @include util.BtnShadow();
+}
+.yo-plate-icon-container{
+  display: inline-flex;
+  flex-flow: column;
+  align-items: center;
+  padding: 0 1.5rem;
+  ._label{
+    padding: 1em 0 .6em 0;
+    font-size: var(--size-sm);
+    color: var(--color-font-content);
+  }
+  &:hover{
+    cursor: pointer;
+    ._label{
+      color: var(--color-font-title);
+    }
+    .yo-plate-icon{
+      transform: translate3d(0,-5%,0);
+    }
+  }
+}

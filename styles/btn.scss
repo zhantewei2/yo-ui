@@ -1,0 +1,57 @@
+@use "./_mixins" as util;
+
+.circle_btn_pure{
+  @include util.circle-btn-pure-mixin();
+  overflow:hidden;
+
+  &.__chatting{
+    background: var(--color-primary);
+    color: var(--color-primary-font);
+    font-size: var(--size-small);
+  }
+}
+
+
+
+.switch-btn{
+  $radius: if(util.$radius-rounded-style,util.$switch-btn-h,var(--radius-base));
+  padding:0 .95em;
+  height: util.$switch-btn-h;
+  display: flex;
+  align-items: center;
+  //border: 1px solid var(--color-after-border);
+  font-size: var(--size-font-small);
+  background: transparent;
+  overflow:visible;
+  transition: all .15s ease-out;
+
+  @include util.CoarseFineAllBorder($radius,true);
+  i{
+    &.right {
+      font-size: var(--size-font-small);
+    }
+    &.left{
+      font-size: var(--size-font)
+    }
+  }
+  &:hover{
+    background: var(--color-bg-hover);
+    border-color: var(--color-border-light);
+  }
+
+  &.__active{
+    $color: var(--color-primary-deep);
+    color: $color;
+    border-color: $color;
+    background: var(--color-primary-gentle);
+    &:before{
+      border-color: $color;
+    }
+  }
+}
+
+@include util.ScreenMobile(){
+  .switch-btn{
+    font-size: var(--size-sm);
+  }
+}

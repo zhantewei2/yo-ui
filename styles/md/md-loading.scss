@@ -1,0 +1,39 @@
+@use "./md-vars" as *;
+
+%base-loading{
+  &.__small{
+    width: 3em;
+    height: 3em;
+  }
+  &.__now{
+    width: 4.2em;
+    height: 4.2em;
+  }
+  &.__medium{
+    width: 5em;
+    height: 5em;
+  }
+}
+.yo-md-loading{
+  background-image: svg-load("md/md-spinner.svg",stroke=$md-color-primary);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  width: 2em;
+  height: 2em;
+  margin-top: auto;
+  margin-bottom: auto;
+  @extend %base-loading;
+}
+
+.yo-loading{
+  display: inline-block;
+  background-image: svg-load("md/loading.svg",fill=$md-color-primary,stroke=$md-color-primary);
+  fill: var(--color-primary);
+  width: 2em;
+  height: 2em;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  @extend %base-loading;
+}

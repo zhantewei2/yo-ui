@@ -1,0 +1,81 @@
+$color-primary: #2C698D !default;
+$color-primary-font: white !default;
+$color-primary2: #35aadc !default;
+$color-primary-gentle-hover: rgba($color-primary,.09) !default;
+
+$mobile-pg-max-w: 420px;
+$color-primary-opacity: rgba($color-primary,.05) !default;
+$color-secondary: #cf0843 !default;
+$color-error: #ee0a24 !default;
+$yo-brand: zhipu;
+$indexes: (
+        login: 1000,
+        header: 999
+);
+$color-bg: white !default;
+$color-bg2: rgb(245,245,245) !default;
+$color-bg8: rgb(248,248,248) !default;
+$color-bg3: rgb(245,245,245) !default;
+$color-bg6: rgba(white,.7) !default;
+$color-bg5: env(colorBg5) !default;
+$color-bg4: rgba(white,.9) !default;
+$color-plate-bg: white !default;
+
+$color-bg-disabled: rgb(250,250,250);
+$color-bg-deep: black;
+$color-font-theme: rgb(75,75,75) !default;
+
+$radius-base: 3px;
+$radius-medium: 4px;
+$radius-large: 6px;
+$radius-rounded-style: false;
+
+
+$yo-indexes: (
+        actionSheet: 2001,
+        modal: 100,
+        dropdown: 200,
+        dropdownBg: 199,
+        hideInput: 7,
+        headerMain: 6,
+        footerInput: 20,
+        footerPlate: 21,
+        stickyIndex: 3,
+        chatNav: 25,
+        chatRightCover: 24,
+        tooltip: 3000
+);
+
+$page-base-padding:1rem;
+$input-size: 16px;
+
+$backdrop-blur: 18px;
+
+$screen-mini-height: 640;
+$screen-mobile: 800;
+$screen-mobile-mini: 355;
+$screen-mobile-small: 385;
+
+$screen-high-pixel-ratio: 3.05;
+$chat-page-header-h: 58px;
+
+$chat-input-transition-time: .5s;
+$chat-input-translate-y: -48px;
+$chat-input-attachment-img-h: 56px;
+$chat-input-attachment-h: 80px;
+
+$border-scale:2;
+$border-line-scale: 2.5;
+
+$chat-footer-height: 5.4rem;
+$chat-share-height: 12rem;
+$chat-footer-container-max-w: 680px;
+$chat-render-container-max-w: 850px;
+$chat-general-question-max-w: 680px;
+
+$switch-btn-h: 2.1rem;
+
+
+$cover-deep-bg: var(--color-bg-deep3);
+$render-img-width: 560px;
+$plate-radius: var(--radius-medium);

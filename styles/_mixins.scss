@@ -1,0 +1,325 @@
+@use "sass:math";
+@use "./_vars" as vars;
+@use "../new-core-style/lib/components-dep" as dep;
+@use "./_easing" as ease;
+@use "../new-core-style/lib/vars" as *;
+@forward "./_vars";
+
+$send-btn-w:2.5rem;
+$send-btn-w-small: 2.2rem;
+$send-btn-w-mini: 1.9em;
+
+
+$easeIn: ease.$easeOutCirc;
+$easeOut: ease.$easeOutQuart;
+$easeOutBack: ease.$easeOutBack;
+$easeInBack: ease.$easeInBack;
+
+
+@keyframes LinearBgAn{
+  from{
+    background-position: 0% 0%;
+  }
+  to{
+    background-position: 100% 100%;
+  }
+}
+
+.yo-transition-fast{
+  transition: all .15s ease-out;
+}
+.yo-rotate{
+  transform: rotate(180deg);
+}
+
+@mixin LinearPrimary(){
+  background-image: linear-gradient(45deg,var(--color-primary),var(--color-secondary), var(--color-primary),var(--color-primary2), var(--color-primary));
+}
+
+@mixin LinearSecondary(){
+  background-image: linear-gradient(45deg,var(--color-primary2), var(--color-secondary), var(--color-primary));
+}
+
+@mixin LinearBg(){
+  @include LinearPrimary();
+  filter: blur(3px);
+  background-size: 300%;
+  animation: LinearBgAn 2s ease-in-out infinite alternate;
+}
+
+@mixin LinearIconBtnBg(){
+  background-image: linear-gradient(45deg, var(--color-primary-gentle),var(--color-secondary-gentle));
+}
+
+@mixin BtnShadow($color:var(--shadow-color)){
+  box-shadow: 0 2px 16px -3px $color;
+}
+@mixin SelectedShadow($color: var(--shadow-color)){
+  box-shadow: 0 2px 16px -4px $color;
+}
+@mixin PlateShadow($color: var(--shadow-color)){
+  box-shadow: 0 6px 22px -6px $color;
+}
+@mixin LinearShadow(){
+  box-shadow: 3px 3px 16px -3px rgba(vars.$color-primary,.3), -3px 3px 16px -6px rgba(vars.$color-secondary,.3);
+}
+
+@mixin DropdownBg(){
+  //background: linear-gradient(45deg, var(--color-primary-opacity),var(--color-bg6));
+
+    background: var(--color-bg4);
+    backdrop-filter: blur(vars.$backdrop-blur);
+
+}
+
+@mixin ModalBg(){
+  background: var(--color-bg);
+}
+
+@mixin CoverBg(){
+  background: var(--color-bg5);
+  backdrop-filter: blur(5px);
+}
+@mixin CoverBgDeep(){
+  background: rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+}
+@mixin PlateBg(){
+  background-color: rgba(vars.$color-plate-bg,1);
+  backdrop-filter: blur(15px);
+  background-image: radial-gradient(circle at 90% 20%, rgba(vars.$color-secondary,.05) 0%, transparent 45%),
+  radial-gradient(circle at 70% 15%, rgba(vars.$color-primary,.05) 0%, transparent 45%);
+}
+
+@mixin ScreenMobile(){
+  @media screen and (max-width: #{vars.$screen-mobile}px ) {
+    @content;
+  }
+}
+@mixin ScreenMiniMobile(){
+  @media screen and (max-width: #{vars.$screen-mobile-mini}px){
+    @content;
+  }
+}
+
+@mixin ScreenSmallMobile(){
+  @media screen and (max-width: #{vars.$screen-mobile-small}px){
+    @content;
+  }
+}
+
+@mixin ScreenMobileHightPixelRatio(){
+  @media screen and (max-width: #{vars.$screen-mobile}px ) and (-webkit-min-device-pixel-ratio: #{vars.$screen-high-pixel-ratio}){
+    @content;
+  }
+}
+
+@mixin ScreenMiniHeight(){
+  @media screen and (max-height: #{vars.$screen-mini-height}px){
+    @content;
+  }
+}
+
+@mixin ScreenPc(){
+  @media screen and (min-width: #{vars.$screen-mobile}px ){
+    @content;
+  }
+}
+
+@mixin LinearBtn(){
+  @if vars.$yo-brand == 'svw' {
+    background-image: linear-gradient(45deg ,var(--color-primary) 60%,var(--color-secondary));
+  } @else {
+    background: var(--color-primary);
+  }
+}
+
+
+
+@mixin LinearBorder($padding: 2px){
+  box-sizing: border-box;
+  z-index:1;
+  &::after{
+    padding: $padding;
+    content: '';
+    z-index:-1;
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width:100%;
+    height: 100%;
+    mask:  linear-gradient(black 0 0) exclude, linear-gradient(black 0 0) content-box;
+    transition: all .2s ease-out;
+    background-size: 300%;
+    animation: LinearBgAn 2s ease-in-out infinite alternate;
+    @content;
+  }
+}
+
+@mixin circle-btn-mixin($w:$send-btn-w){
+  display: inline-flex;
+  width: $w;
+  height: $w;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  &:focus{
+    border: none;
+    outline: none;
+  }
+}
+
+
+@mixin circle-btn-pure-mixin($w:$send-btn-w,$fontSize: var(--size-large)){
+  @include circle-btn-mixin($w);
+  font-size: $fontSize;
+  color: var(--color-font-base);
+  position: relative;
+  //overflow: hidden;
+  background: transparent;
+  cursor:pointer;
+  @include dep.IOSRadius();
+  transition: all .15s ease-out;
+  &:hover{
+    background-color: var(--color-gentle-light);
+  }
+  &[disabled]{
+    color: var(--color-font-light);
+    background:transparent;
+    cursor:not-allowed !important;
+  }
+  &.__loading{
+    color: var(--color-font-title);
+    font-size: var(--size-now);
+  }
+  &.__small{
+    font-size: var(--size-strong);
+    width: $send-btn-w-small;
+    height: $send-btn-w-small;
+  }
+  &.__mini{
+    font-size: var(--size-now);
+    width: $send-btn-w-mini;
+    height: $send-btn-w-mini;
+  }
+}
+@mixin isFineScreen(){
+  @media (pointer: fine){
+    @content;
+  }
+}
+
+@mixin isCoarseScreen(){
+  @media (pointer: coarse){
+    @content;
+  }
+}
+
+@mixin AllBorder($radius,$scale: vars.$border-scale,$borderColor:var(--color-after-border2)){
+  &::before {
+    z-index:-1;
+    box-sizing: border-box;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%*$scale;
+    height: 100%*$scale;
+    transform-origin: 0 0;
+    transform: scale(math.div(1, $scale));
+    border: 1px solid $borderColor;
+    border-radius: calc( #{$radius} * #{$scale});
+  }
+}
+
+@mixin CoarseFineAllBorder($radius,$auto:false){
+  $scale: vars.$border-scale;
+
+  border-radius: $radius;
+  box-sizing: border-box;
+
+  @if $auto {
+    position:relative;
+    z-index:1;
+  }
+  @include ScreenPc(){
+    border: 1px solid var(--color-after-border);
+  }
+  @include ScreenMobile() {
+    @include AllBorder($radius,$scale);
+  }
+
+}
+
+@mixin LineBorder($pos,$scale:vars.$border-scale,$borderColor: var(--color-after-border2)){
+  &::before{
+    $scaleValue: math.div(1,$scale);
+    z-index:-1;
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    background-color: $borderColor;
+    @if $pos == "top" {
+      top: 0;
+      left: 0;
+      height: 1px;
+      width: 100%;
+      transform-origin: 0 0;
+      transform: scaleY($scaleValue);
+    }@else if $pos == "bottom" {
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      width: 100%;
+      transform-origin: 0 100%;
+      transform: scaleY($scaleValue);
+    }@else if $pos == "left" {
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 1px;
+      transform-origin: 0 0;
+      transform: scaleX($scaleValue);
+    }@else if $pos == "right"{
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 1px;
+      transform-origin: 100% 0;
+      transform: scaleX($scaleValue);
+    }
+  }
+}
+
+@mixin CoarseFineBorder($pos,$auto:false){
+  box-sizing: border-box;
+  @if $auto {
+    position: relative;
+    z-index: 1;
+  }
+
+  @include ScreenPc(){
+    @if $pos == "top" {
+      border-top: 1px solid var(--color-after-border);
+    }@else if $pos == "bottom" {
+      border-bottom: 1px solid var(--color-after-border);
+    }@else if $pos == "left" {
+      border-left: 1px solid var(--color-after-border);
+    }@else if $pos == "right" {
+      border-right: 1px solid var(--color-after-border);
+    }
+  }
+  @include ScreenMobile(){
+    @include LineBorder($pos,vars.$border-line-scale);
+  }
+
+}
+
+@mixin SachetTransition(){
+  transition: all .15s ease-out;
+}

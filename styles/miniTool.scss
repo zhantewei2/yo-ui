@@ -1,0 +1,18 @@
+@use "sass:math";
+$top-close-len: 20px;
+
+.yo-top-close{
+  position: absolute;
+  top: - math.div($top-close-len, 2);
+  right: - math.div($top-close-len, 2);
+  height: $top-close-len;
+  width: $top-close-len;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-deep4);
+  border-radius: 50%;
+  color: var(--color-font-white);
+  font-size: $top-close-len * 0.6;
+  cursor:pointer;
+}

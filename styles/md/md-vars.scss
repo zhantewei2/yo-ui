@@ -1,0 +1,16 @@
+$md-color-primary: red !default;
+
+$md-title-font: var(--size-font);
+$md-small-font:var(--size-font-small);
+$md-now-font: var(--size-font-content);
+$md-line-margin: .65rem;
+
+
+$md-radius: var(--radius-base);
+$md-img-bg: var(--color-bg3);
+$md-img-min-l: 50px;
+$md-img-err-l: $md-img-min-l - 5px;
+
+@function mdSpace($i){
+  @return $i*.5rem;
+}

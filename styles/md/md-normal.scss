@@ -1,0 +1,99 @@
+@use "../_mixins" as util;
+@use "./md-vars" as *;
+
+
+.voyo-stop-render{
+  padding: util.Space(2) 0;
+  p{
+    margin-top: $md-line-margin;
+    margin-bottom: $md-line-margin;
+  }
+}
+.voyo-md{
+  //margin: util.Space(2) 0;
+  font-size: var(--size-font-content);
+  h1{
+    font-size: 1.3em;
+  }
+  h2{
+    font-size: 1.18em;
+  }
+  h3{
+    font-size: 1.13em;
+    //border-bottom: 1px solid var(--color-after-border);
+  }
+  h4{
+    font-size: 1.06em;
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+  hr{
+    border: 1px solid var(--color-after-border);
+  }
+  img{
+    max-width: 100%;
+    border-radius: var(--radius-base);
+  }
+  table{
+    width: 100%;
+    border-collapse:collapse;
+    border: 1px solid var(--color-after-border);
+    th{
+      //background:var(--color-bg8);
+    }
+    td{
+      background: var(--color-bg4);
+    }
+    th,td{
+      padding: .5em;
+      border: 1px solid var(--color-after-border);
+    }
+  }
+  img{
+    vertical-align: bottom;
+    min-width: 50px;
+    min-height: 50px;
+  }
+  ._failImg{
+    width: 50px;
+    height: 50px;
+  }
+  ol,ul{
+    padding-inline-start: 30px;
+  }
+
+  li{
+    text-align: left;
+    margin-top: $md-line-margin;
+    margin-bottom: $md-line-margin;
+    font-size: $md-now-font;
+    &>h2,h3,h4,h5{
+      font-size: $md-now-font;
+    }
+  }
+  ul {
+    &>li {
+      list-style-type: disc;
+      &::marker {
+        color: var(--color-font-des);
+      }
+    }
+  }
+  p{
+    margin-top: $md-line-margin;
+    margin-bottom: $md-line-margin;
+  }
+
+  blockquote{
+    margin:0;
+    font-size: $md-small-font;
+    padding: .2rem 1rem;
+    border-radius: var(--radius-base);
+    background: var(--color-primary-gentle);
+  }
+  @include util.ScreenMobile(){
+    ol,ul{
+      padding-inline-start: 20px;
+    }
+  }
+}

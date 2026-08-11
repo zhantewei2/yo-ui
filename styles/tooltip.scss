@@ -1,0 +1,15 @@
+@use "sass:map";
+@use "./_vars" as vars;
+.yo-tooltip{
+  position: fixed;
+  padding: .3rem .4rem;
+  background: var(--color-bg-deep4);
+  color: var(--color-font-white);
+  border-radius: var(--radius-base);
+  z-index: map.get(vars.$yo-indexes,"tooltip");
+  min-width: 50px;
+  max-width: 220px;
+  font-size: var(--size-mini);
+  contain: layout;
+  text-align: center;
+}

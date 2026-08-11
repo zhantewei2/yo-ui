@@ -1,0 +1,18 @@
+.yo-wave{
+  position: absolute;
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+  contain: size paint layout;
+  height: 100%;
+  top:0;
+  left:0;
+}
+
+.yo-wave-child{
+  transition: all .1s ease-out;
+  position: absolute;
+  background: var(--color-gentle);
+  border-radius: 2px;
+  opacity: 0.6;
+}

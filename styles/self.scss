@@ -1,0 +1,400 @@
+@use "sass:map";
+@use "./_vars" as *;
+@use "../new-core-style/lib/components-dep" as dep;
+@use "./_mixins" as util;
+
+@use "./_easing" as *;
+
+
+@keyframes YoFadeIn {
+  from {
+    opacity:0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.btn-icon{
+  height: 2.5em;
+  width: 2.5em;
+}
+.btn-pure{
+  background: var(--color-bg2);
+}
+
+
+.yo-card{
+  border-radius: var(--radius-large);
+  background: var(--color-bg);
+  padding: .8em;
+  position:relative;
+  overflow: hidden;
+}
+
+.yo-modal-animation-enter-from{
+  opacity:0;
+  .yo-modal-card{
+    transform:  scale(0.5);
+  }
+}
+
+.yo-modal-animation-leave-to{
+  opacity:0;
+  .yo-modal-card{
+    transform: scale(1.1);
+  }
+}
+
+.yo-modal-animation-enter-active,.yo-modal-animation-leave-active{
+  transition:all .25s ease-out;
+}
+
+.yo-modal-card{
+  overflow:hidden;
+  position:relative;
+  border-radius: var(--radius-large);
+  background: var(--color-bg);
+  padding: 1em;
+  max-width: 600px;
+  min-width: 330px;
+  width: 80vw;
+  transition: all .15s ease-out;
+}
+.base-btn{
+  color: var(--color-font-base);
+  &[disabled]{
+    cursor:not-allowed;
+    .ripple-wrapper{
+      cursor:not-allowed;
+    }
+  }
+}
+
+%base-input{
+  -webkit-appearance:none;
+  outline:none;
+  border:none;
+  color: var(--color-font-title);
+  font-size: $input-size;
+  &::placeholder{
+    color: var(--color-font-light);
+  }
+}
+%base-input-appear{
+  border-radius: var(--radius-base);
+  background: var(--color-bg3);
+  height: 2.7rem;
+  line-height: 2.7rem;
+  padding: 0 1em;
+  width:100%;
+  color: var(--color-font-content);
+  font-size: 15px;
+}
+
+.yo-input{
+  @extend %base-input-appear;
+  @extend %base-input;
+}
+.yo-input-appear{
+  @extend %base-input-appear;
+  display: flex;
+  border: 1px solid var(--color-after-border);
+  transition: all .25s ease-out;
+  position: relative;
+  @include util.LinearBorder(){
+    @include util.LinearSecondary();
+    opacity: 0;
+    border-radius: var(--radius-base);
+  }
+  &.__focus{
+    &::after{
+      opacity:1;
+    }
+  }
+  ._input{
+    background: transparent;
+    @include dep.Flex-1();
+    @extend %base-input;
+    ._input-placeholder{
+      color: var(--color-font-des);
+    }
+  }
+  ._input-suffix{
+    padding-left: 1em;
+  }
+}
+%base-input-label{
+  font-size: .85em;
+  font-weight: bold;
+  padding-bottom: .5em;
+}
+.yo-input-wrapper{
+  ._label{
+    @extend %base-input-label;
+  }
+  padding-bottom: .8rem;
+}
+
+.yo-input-line{
+  padding-bottom: .5em;
+  display:flex;
+}
+.yo-input-label{
+  @extend %base-input-label;
+}
+.yo-input-container{
+  padding: 0 0 .8em 0;
+}
+.voyo-toast-enter-from{
+  transform: translate3d(-50%,100%,0) scale(.8,.8);
+  opacity:0;
+}
+
+.yo-fade-enter-from{
+  opacity:0 !important;
+  transform: translate3d(-2%,0,0);
+}
+.yo-fade-enter-active,.yo-fade-leave-active{
+  transition: all .25s ease-out;
+}
+.yo-fade-leave-to{
+  opacity:0;
+  transform: translate3d(-2%,0,0);
+}
+
+.voyo-snackbar-wrapper{
+  max-width: 360px;
+  padding: .75rem .5rem .75rem .25rem;
+  background: var(--color-bg4);
+  @include util.PlateShadow();
+  ._snack-icon{
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+.voyo-snack-animation-enter-from{
+  opacity:0;
+  transform: translate3d(0,-50%,0);
+}
+.voyo-snack-animation-leave-to{
+  opacity:0;
+  transform: translate3d(0,-30%,0);
+}
+.voyo-snack-animation-enter-active{
+  transition: all .25s $easeOutBack;
+}
+.voyo-snack-animation-leave-active{
+  transition: all .25s ease-out;
+}
+
+.voyo-snackbar-bg{
+  top:25px;
+}
+.yo-scroll{
+  overflow-x:hidden;
+  overflow-y:auto;
+  @include dep.IOSScroll();
+}
+.yo-page-back{
+  font-size: var(--size-strong);
+  padding: $page-base-padding $page-base-padding 0 $page-base-padding;
+}
+.yo-page-header{
+  font-size: var(--size-strong);
+  padding: $page-base-padding $page-base-padding 1.6rem $page-base-padding;
+}
+
+.yo-page{
+  padding-left:1rem;
+  padding-right:1rem;
+}
+.yo-page-small{
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.yo-btn-round{
+  border-radius: 3em;
+  height: 2.5em;
+  &.voyo-btn-block{
+    height: 3em;
+  }
+
+}
+.yo-small{
+  font-size: 16px;
+}
+.yo-loading-bg{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba($color-bg,.1);
+  z-index:1;
+  backdrop-filter: blur(var(--blur-size));
+}
+
+.yo-card2{
+  border-radius: var(--radius-base);
+  background: var(--color-bg3);
+  margin: .75rem 0;
+  padding: 1rem;
+}
+
+.yo-horizontal-line{
+  position: relative;
+  height: 1px;
+  background: var(--color-font-des);
+  transform: scaleY(.35);
+}
+
+.voyo-toast{
+  bottom: 300px;
+}
+
+.yo-scroll-box{
+  @if $yo-brand == 'zhipu' {
+    scrollbar-color: var(--color-after-border) transparent;
+    //scrollbar-width: thin;
+    scrollbar-gutter: unset;
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--color-after-border);
+      border-radius: 7px;
+      &:hover {
+        background: rgba(0, 0, 0, 0.2);
+      }
+    }
+
+  }@else {
+    &::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 7px;
+      &:hover {
+        background: rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}
+.no-select{
+  user-select:  none;
+}
+.iflex-v-mid{
+  display: flex;
+  align-items: center;
+}
+.yo-btn-icon{
+  width: 2em;
+  height: 1.6em;
+  border:none;
+  transition: all .15s ease-in-out;
+  font-size: 24px;
+  background-color:transparent;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--radius-base);
+  overflow:hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  color: var(--color-font-base);
+  &:focus{
+    border: none;
+    outline: none;
+  }
+  &:hover{
+    cursor:pointer;
+    background: var( --color-ripple-light-hover);
+  }
+  &.__small{
+    font-size: 16px;
+  }
+}
+
+.yo-mini-icon{
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-block;
+}
+
+.yo-logo{
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  //filter: drop-shadow(1px -1px 3px rgba(0,0,0,0.4));
+}
+
+.yo-hide-input{
+  opacity: 0;
+  @include dep.Full();
+  z-index: map.get($yo-indexes,"hideInput");
+}
+
+.yo-think-fade-enter-active,.yo-think-fade-leave-active{
+  transition: all .25s ease-out;
+}
+
+.yo-think-fade-enter-from{
+  opacity:0;
+  transform: translate3d(0,-10px,0);
+}
+
+.yo-think-fade-leave-to{
+  opacity:0;
+  transform: translate3d(0,-10px,0);
+}
+
+.yo-color-full-bg{
+  .dashboard{
+    backdrop-filter: blur(5px);
+    z-index:2;
+    background:rgba(white,.2);
+  }
+  background-color:white;
+  background-image: radial-gradient(circle at 50% 40%, var(--color-primary-light), transparent 45%);
+}
+
+.yo-border-top{
+  @include util.CoarseFineBorder("top",true);
+}
+.yo-border-left{
+  @include util.CoarseFineBorder("left",true);
+}
+.yo-border-bottom{
+  @include util.CoarseFineBorder("bottom",true);
+}
+
+.yo-text-gradient{
+  display: inline-block;
+  background-clip: text;
+  font-weight: bold;
+  @if $yo-brand == 'svw' {
+    background-image: linear-gradient(45deg, var(--color-secondary), var(--color-primary) 70%);
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  } @else{
+    color: var(--color-font-title);
+  }
+}
+
+textarea{
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  border: none;
+  resize: none;
+  appearance: none;
+  &:focus{
+    border: none;
+    outline: none;
+  }
+}

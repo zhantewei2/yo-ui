@@ -1,0 +1,44 @@
+@use "sass:map";
+@use "./_mixins" as utils;
+@use "./_vars" as vars;
+@use "../new-core-style/lib/components-dep" as dep;
+@use "../new-core-style/lib/vars" as nvars;
+
+.yo-back-bg{
+  background: var(--color-bg-deep-soft);
+  position: fixed;
+  top:0;
+  left:0;
+  width: 100%;
+  height: 100%;
+  z-index: map.get(vars.$yo-indexes,"dropdownBg");
+}
+
+.yo-mini-height-hidden{
+  @include utils.ScreenMiniHeight(){
+    display: none;
+  }
+}
+
+
+.yo-mobile-pg{
+  position: relative;
+  max-width: vars.$mobile-pg-max-w;
+  min-width: 350px;
+  @include dep.IOSSafeHeight();
+  margin-right: auto;
+  margin-left: auto;
+
+  width: 100%;
+  &>._innerPg{
+    position: absolute;
+    overflow-y: auto;
+    overflow-x:hidden;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    @include dep.IOSScroll();
+    padding: nvars.Space(3);
+  }
+}

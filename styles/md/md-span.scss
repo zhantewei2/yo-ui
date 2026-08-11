@@ -1,0 +1,24 @@
+@keyframes MdSpanEnter {
+  from {
+    opacity:0;
+  }
+  to{
+    opacity: 1;
+  }
+}
+
+.voyo-md{
+  think {
+    display: block;
+  }
+  span{
+    opacity:1;
+    display: inline-block;
+  }
+  .yo-md-mark-block{
+    span {
+      animation: MdSpanEnter 1s ease-out;
+      animation-fill-mode: forwards;
+    }
+  }
+}

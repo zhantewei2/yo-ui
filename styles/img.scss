@@ -1,0 +1,40 @@
+$img-radius: var(--radius-base);
+
+.yo-img-container{
+  display: inline-block;
+  position: relative;
+  border-radius: $img-radius;
+  line-height: 1;
+  font-size: var(--size-large);
+  background: var(--color-bg3);
+  color: var(--color-font-des);
+  box-sizing: content-box;
+  img {
+    box-sizing: border-box;
+    border-radius: $img-radius;
+    transition: all .25s ease-out;
+    opacity:0;
+    display: none;
+  }
+  ._loading{
+    font-size: 1em;
+    position: absolute;
+    top: calc(50% - .5em);
+    left: calc(50% - .5em);
+  }
+  &.__loading{
+    img{
+      opacity: 0;
+    }
+  }
+  &.__success{
+    img{
+      opacity: 1;
+    }
+  }
+  &.__intersection,&.__alwaysShow{
+    img{
+      display: inline-block;
+    }
+  }
+}

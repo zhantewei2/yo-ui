@@ -1,0 +1,57 @@
+@use "../new-core-style/lib/components-dep" as dep;
+@use "./_vars" as var;
+@use "sass:map";
+@use "./_mixins" as util;
+@use "./_easing" as *;
+
+.yo-modal-bg{
+  z-index: map.get(var.$yo-indexes,"modal");
+  @include dep.Full();
+  @include util.CoverBgDeep();
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.yo-modal{
+  @include util.ModalBg();
+  border-radius: var(--radius-large);
+  padding: 1rem;
+  min-width: 300px;
+  box-shadow: 0 3px 17px -1px var(--shadow-color-tabbar);
+
+}
+.yo-modal-header{
+  padding: 0 0 1rem 0;
+}
+.yo-modal-header-title{
+  font-weight: bold;
+  color: var(--color-font-brand);
+  font-size: var(--size-font-title);
+}
+.yo-modal-enter-from{
+  opacity:0;
+  .yo-modal{
+    transform: translate3d(0, -35%,0) scale(.5);
+  }
+}
+.yo-modal-enter-active{
+  transition: all .25s ease-out;
+  .yo-modal{
+    transition: all .25s util.$easeIn;
+  }
+}
+.yo-modal-leave-active{
+  transition: all .25s ease-out;
+  .yo-modal{
+    transition: all .25s $easeInBack;
+  }
+}
+.yo-modal-leave-to{
+  opacity:0;
+  .yo-modal{
+    transform: translate3d(0,-20%,0) scale(0.6);
+  }
+}
