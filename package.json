@@ -12,9 +12,13 @@
       "require": "./dist/yo-ui.umd.cjs",
       "types": "./dist/types/index.d.ts"
     },
-    "./style.css": "./dist/style.css"
+    "./style.scss": "./dist/style.scss",
+    "./theme-vars.scss": "./dist/styles/_theme-vars.scss"
   },
-  "sideEffects": ["*.scss", "*.css"],
+  "sideEffects": [
+    "*.scss",
+    "*.css"
+  ],
   "files": [
     "dist",
     "styles"
@@ -27,17 +31,18 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@voyo/new-core-style": "workspace:*",
-    "posthtml-parser": "^0.12.1",
-    "marked": "^15.0.8"
+    "@voyo/new-core-style": "latest",
+    "@ztwx/utils": "^1.13.1",
+    "marked": "^15.0.8",
+    "posthtml-parser": "^0.12.1"
   },
   "devDependencies": {
-    "vue": "^3.5.13",
+    "@types/node": "^22.14.1",
     "@vitejs/plugin-vue": "^5.2.2",
-    "vite": "^6.3.1",
-    "typescript": "~5.7.2",
-    "vue-tsc": "^2.2.8",
     "sass-embedded": "^1.86.3",
-    "@types/node": "^22.14.1"
+    "typescript": "~5.7.2",
+    "vite": "^6.3.1",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.8"
   }
 }
