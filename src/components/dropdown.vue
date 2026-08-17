@@ -117,7 +117,3 @@ const trigger=(e:any)=>{
 
 
 </script>
-
-<style lang="scss" scoped>
-
-</style>

@@ -116,7 +116,3 @@ const loadFail=()=>{
 
 
 </script>
-
-<style lang="scss">
-
-</style>

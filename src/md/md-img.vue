@@ -139,6 +139,3 @@ const getImg=(el:HTMLImageElement)=>{
 }
 
 </script>
-
-<style lang="scss" scoped>
-</style>

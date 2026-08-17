@@ -30,8 +30,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@voyo/new-core-style': resolve(__dirname, 'new-core-style/lib'),
-      '~@voyo': resolve(__dirname, 'new-core-style'),
+     
     },
   },
 })

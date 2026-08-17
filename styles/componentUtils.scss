@@ -1,8 +1,8 @@
 @use "sass:map";
 @use "./_mixins" as utils;
 @use "./_vars" as vars;
-@use "../new-core-style/lib/components-dep" as dep;
-@use "../new-core-style/lib/vars" as nvars;
+@use "@voyo/new-core-style/lib/components-dep" as dep;
+@use "@voyo/new-core-style/lib/vars" as nvars;
 
 .yo-back-bg{
   background: var(--color-bg-deep-soft);

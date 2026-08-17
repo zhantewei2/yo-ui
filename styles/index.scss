@@ -1,4 +1,7 @@
-@use "../new-core-style/lib/main" as *;
+@use "@voyo/new-core-style/lib/main" as *;
+
+@use "./component/checkbox";
+@use "./component/footerPlate";
 @use "_easing" as *;
 @use "_theme-vars" as *;
 @use "_vars" as *;
@@ -16,4 +19,3 @@
 @use "miniTool";
 @use "switchDown";
 @use "self";
-@use "component/footerPlate";

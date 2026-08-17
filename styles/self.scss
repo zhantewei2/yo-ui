@@ -1,6 +1,6 @@
 @use "sass:map";
 @use "./_vars" as *;
-@use "../new-core-style/lib/components-dep" as dep;
+@use "@voyo/new-core-style/lib/components-dep" as dep;
 @use "./_mixins" as util;
 
 @use "./_easing" as *;

@@ -1,4 +1,5 @@
 import type { App } from 'vue'
+import { createVNode, render } from 'vue'
 import btn from './btn.vue'
 import input from './input.vue'
 import Snack from './snack/snack.vue'
@@ -9,9 +10,12 @@ import RippleRadio from './rippleRadio.vue'
 import CheckBox from './checkbox.vue'
 import Dropdown from './dropdown.vue'
 import YoConfirm from './yoConfirm.vue'
+import YoGlobalHosts from './YoGlobalHosts.vue'
 import { RippleDirective } from '../directives/ripple.directive.js'
 import { TooltipDirective } from '../directives/tooltip.directive.js'
 import { ThrottleClickDirective } from '../directives/throttleClick.directive.js'
+
+let hostsMounted = false
 
 export const useComponents = (app: App) => {
   app.directive('voyo-ripple', RippleDirective)
@@ -27,4 +31,16 @@ export const useComponents = (app: App) => {
   app.component('yo-checkbox', CheckBox)
   app.component('yo-dropdown', Dropdown)
   app.component('yo-confirm', YoConfirm)
+  app.component('yo-global-hosts', YoGlobalHosts)
+}
+
+export const mountGlobalHosts = (app: App) => {
+  if (hostsMounted || typeof document === 'undefined') return
+  hostsMounted = true
+  const container = document.createElement('div')
+  container.setAttribute('data-yo-global-hosts', '')
+  document.body.appendChild(container)
+  const vnode = createVNode(YoGlobalHosts)
+  vnode.appContext = app._context
+  render(vnode, container)
 }
