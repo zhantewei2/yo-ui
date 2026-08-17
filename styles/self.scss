@@ -110,6 +110,7 @@
     &::after{
       opacity:1;
     }
+    border-color: var(--color-bg3);
   }
   ._input{
     background: transparent;
@@ -288,7 +289,7 @@
   user-select:  none;
 }
 .iflex-v-mid{
-  display: flex;
+  display: inline-flex;
   align-items: center;
 }
 .yo-btn-icon{

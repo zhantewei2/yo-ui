@@ -35,6 +35,7 @@
   "dependencies": {
     "@voyo/new-core-style": "latest",
     "@ztwx/utils": "^2.0.0",
+    "@ztwx/webfont": "^0.0.2",
     "marked": "^15.0.8",
     "posthtml-parser": "^0.12.1"
   },

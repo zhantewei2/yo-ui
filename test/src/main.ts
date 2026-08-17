@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
-import YoUI, { yoConfirm, snack, toast } from '@voyo/yo-ui'
-import '@voyo/yo-ui/style.scss'
+import YoUI, { yoConfirm, snack, toast } from '../../src/index.ts'
+import '../../styles/index.scss'
 
 import App from './App.vue'
 

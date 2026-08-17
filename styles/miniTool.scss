@@ -1,4 +1,6 @@
 @use "sass:math";
+@use "mixins" as *;
+
 $top-close-len: 20px;
 
 .yo-top-close{
@@ -15,4 +17,8 @@ $top-close-len: 20px;
   color: var(--color-font-white);
   font-size: $top-close-len * 0.6;
   cursor:pointer;
+}
+
+.yo-bg-linear{
+  @include LinearPrimary();
 }

@@ -8,7 +8,7 @@
     >
       <div class="voyo-checkbox-frame abs-full"
         :class="[
-            props.modelValue? 'voyo-bg-'+props.color: '',
+            props.modelValue? 'voyo-bg-primary': '',
             props.modelValue? 'voyo-color-'+props.color: ''
         ]"
       >

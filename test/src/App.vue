@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { yoConfirm, snack, toast } from '@voyo/yo-ui'
+import { yoConfirm, snack, toast } from '../../src/index.ts'
 
 const text = ref('')
 const checked = ref(false)
