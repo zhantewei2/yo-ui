@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <!-- 灰色装饰：齿轮、色块、缺口环 -->
+  <g fill="#e9e9f0">
+    <g transform="translate(48 58)">
+      <circle r="15"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3" transform="rotate(45)"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3" transform="rotate(90)"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3" transform="rotate(135)"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3" transform="rotate(180)"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3" transform="rotate(225)"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3" transform="rotate(270)"/>
+      <rect x="-3.5" y="-24" width="7" height="12" rx="3" transform="rotate(315)"/>
+    </g>
+  </g>
+  <circle cx="48" cy="58" r="6" fill="#f5f5f9"/>
+  <path d="M40 196 q-18 -10 -12 -28 q6 -18 26 -16 q20 2 22 20 q2 18 -16 24 q-12 4 -20 0 z" fill="#e9e9f0"/>
+  <circle cx="302" cy="46" r="14" fill="none" stroke="#e9e9f0" stroke-width="9" stroke-dasharray="58 30" transform="rotate(230 302 46)"/>
+
+  <!-- 点状虚线弧、星点、圆点 -->
+  <path d="M26 108 Q150 18 304 74" fill="none" stroke="var(--color-primary, #7b2ff5)" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.5 12"/>
+  <path transform="translate(96 36) scale(1)" d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="var(--color-primary, #7b2ff5)" opacity=".9"/>
+  <path transform="translate(306 176) scale(.8)" d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="var(--color-secondary, #cf0843)" opacity=".55"/>
+  <path transform="translate(36 140) scale(.7)" d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12 Z" fill="var(--color-primary, #7b2ff5)" opacity=".75"/>
+  <circle cx="58" cy="108" r="2.5" fill="var(--color-primary, #7b2ff5)" opacity=".35"/>
+  <circle cx="250" cy="36" r="3" fill="var(--color-primary, #7b2ff5)" opacity=".4"/>
+  <circle cx="22" cy="72" r="2.5" fill="var(--color-primary, #7b2ff5)" opacity=".3"/>
+
+  <!-- 地面线与投影 -->
+  <path d="M20 212 H300" stroke="#e0e0e8" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="156" cy="192" rx="80" ry="8" fill="var(--color-primary, #7b2ff5)" opacity=".08"/>
+  <ellipse cx="274" cy="212" rx="32" ry="6" fill="var(--color-primary, #7b2ff5)" opacity=".1"/>
+
+  <!-- 窗口卡片与感叹号 -->
+  <rect x="68" y="48" width="176" height="136" rx="12" fill="#fff" stroke="var(--color-after-border, #e6e6e6)" stroke-width="2.5"/>
+  <path d="M68 60 A12 12 0 0 1 80 48 H232 A12 12 0 0 1 244 60 V72 H68 Z" fill="#f3f3f8"/>
+  <circle cx="86" cy="60" r="3.5" fill="#d4d4de"/>
+  <circle cx="100" cy="60" r="3.5" fill="#d4d4de"/>
+  <circle cx="114" cy="60" r="3.5" fill="#d4d4de"/>
+  <circle cx="156" cy="112" r="28" fill="var(--color-primary, #7b2ff5)"/>
+  <rect x="153" y="98" width="6" height="18" rx="3" fill="#fff"/>
+  <circle cx="156" cy="124" r="3.5" fill="#fff"/>
+  <rect x="108" y="152" width="96" height="8" rx="4" fill="#ececf2"/>
+  <rect x="122" y="168" width="68" height="8" rx="4" fill="#ececf2"/>
+
+  <!-- 机器人：警觉举手 -->
+  <rect x="272" y="74" width="4" height="18" rx="2" fill="var(--color-primary-deep, #5b1fd1)"/>
+  <circle cx="274" cy="72" r="5.5" fill="var(--color-primary, #7b2ff5)"/>
+  <rect x="238" y="112" width="11" height="18" rx="5.5" fill="var(--color-primary-deep, #5b1fd1)"/>
+  <rect x="299" y="112" width="11" height="18" rx="5.5" fill="var(--color-primary-deep, #5b1fd1)"/>
+  <rect x="246" y="96" width="56" height="50" rx="24" fill="var(--color-primary, #7b2ff5)"/>
+  <rect x="255" y="110" width="38" height="22" rx="11" fill="#2f2f42"/>
+  <circle cx="265" cy="120" r="3.6" fill="#fff"/>
+  <circle cx="283" cy="120" r="3.6" fill="#fff"/>
+  <circle cx="274" cy="128" r="3" fill="#fff"/>
+  <rect x="250" y="150" width="48" height="56" rx="22" fill="var(--color-primary, #7b2ff5)"/>
+  <circle cx="274" cy="176" r="12" fill="#2f2f42"/>
+  <circle cx="274" cy="176" r="5" fill="#fff"/>
+  <path d="M252 162 q-14 -12 -12 -26" fill="none" stroke="#2f2f42" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="239" cy="133" r="6.5" fill="#2f2f42"/>
+  <path d="M296 162 q14 -12 12 -26" fill="none" stroke="#2f2f42" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="310" cy="128" r="6.5" fill="#2f2f42"/>
+</svg>

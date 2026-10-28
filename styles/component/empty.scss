@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: map.get(vars.$yo-empty, "gap");
+  padding: map.get(vars.$yo-empty, "padding");
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.yo-empty-img {
+  width: map.get(vars.$yo-empty, "img-width");
+
+  img,
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.yo-empty-title {
+  font-size: map.get(vars.$yo-empty, "title-size");
+  color: var(--color-font-des);
+}
+
+.yo-empty-action {
+  margin-top: .25rem;
+}

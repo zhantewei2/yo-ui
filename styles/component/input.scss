@@ -1,0 +1,119 @@
+@use "sass:map";
+@use "@voyo/new-core-style/lib/components-dep" as dep;
+@use "../_mixins" as util;
+@use "../_vars" as vars;
+
+// 大圆角：作用域内覆盖 --radius-base（取自 $yo-input），不影响 card 等全局圆角
+.yo-input-wrapper,
+.yo-input{
+  --radius-base: #{map.get(vars.$yo-input, "radius-base")};
+}
+
+%base-input{
+  -webkit-appearance:none;
+  outline:none;
+  border:none;
+  color: var(--color-font-title);
+  font-size: vars.$input-size;
+  min-width: 40px;
+  &::placeholder{
+    color: var(--color-font-light);
+  }
+}
+%base-input-appear{
+  border-radius: var(--radius-base);
+  background: var(--color-bg);
+  height: map.get(vars.$yo-input, "height");
+  line-height: map.get(vars.$yo-input, "height");
+  padding: 0 1.1em;
+  width:100%;
+  color: var(--color-font-content);
+  font-size: map.get(vars.$yo-input, "font-size");
+  box-sizing: border-box;
+}
+
+.yo-input{
+  @extend %base-input-appear;
+  @extend %base-input;
+}
+.yo-input-appear{
+  @extend %base-input-appear;
+  display: flex;
+  border: 1px solid var(--color-after-border);
+  transition: all .25s ease-out;
+  position: relative;
+  @include util.LinearBorder(){
+    @include util.LinearSecondary();
+    opacity: 0;
+    border-radius: var(--radius-base);
+  }
+  @each $name, $size in vars.$yo-sizes {
+    &.__size-#{$name}{
+      font-size: $size;
+    }
+  }
+  &.__focus{
+    &::after{
+      opacity:1;
+    }
+  }
+  ._input{
+    background: transparent;
+    @include dep.Flex-1();
+    @extend %base-input;
+    font-size: 1em;
+    ._input-placeholder{
+      color: var(--color-font-des);
+    }
+  }
+  ._input-suffix{
+    padding-left: 1em;
+  }
+  ._input-clear{
+    flex-shrink: 0;
+    align-self: center;
+    margin-left: .5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75em;
+    height: 1.75em;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-font-light);
+    font-size: .85em;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: var(--radius-base);
+    transition: color .2s ease;
+    &:hover{
+      color: var(--color-font-base);
+    }
+    &:active{
+      opacity: .7;
+    }
+  }
+}
+%base-input-label{
+  font-size: .85em;
+  font-weight: bold;
+  padding-bottom: .5em;
+}
+.yo-input-wrapper{
+  ._label{
+    @extend %base-input-label;
+  }
+  padding-bottom: .8rem;
+}
+
+.yo-input-line{
+  padding-bottom: .5em;
+  display:flex;
+}
+.yo-input-label{
+  @extend %base-input-label;
+}
+.yo-input-container{
+  padding: 0 0 .8em 0;
+}

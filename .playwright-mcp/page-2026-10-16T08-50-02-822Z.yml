@@ -1,0 +1,149 @@
+- generic [ref=f2e3]:
+  - complementary [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e6]: yo-ui
+      - generic [ref=f2e7]:
+        - text: 组件预览
+        - generic [ref=f2e8]: 
+    - navigation [ref=f2e9]:
+      - link " 首页" [ref=f2e10] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=f2e11]: 
+        - generic [ref=f2e12]: 首页
+      - link " YoBtn" [ref=f2e13] [cursor=pointer]:
+        - /url: "#/yo-btn"
+        - generic [ref=f2e14]: 
+        - generic [ref=f2e15]: YoBtn
+      - link " YoInput" [ref=f2e16] [cursor=pointer]:
+        - /url: "#/yo-input"
+        - generic [ref=f2e17]: 
+        - generic [ref=f2e18]: YoInput
+      - link " YoCheckbox" [ref=f2e19] [cursor=pointer]:
+        - /url: "#/yo-checkbox"
+        - generic [ref=f2e20]: 
+        - generic [ref=f2e21]: YoCheckbox
+      - link " YoDropdown" [ref=f2e22] [cursor=pointer]:
+        - /url: "#/yo-dropdown"
+        - generic [ref=f2e23]: 
+        - generic [ref=f2e24]: YoDropdown
+      - link " YoModal" [ref=f2e25] [cursor=pointer]:
+        - /url: "#/yo-modal"
+        - generic [ref=f2e26]: 
+        - generic [ref=f2e27]: YoModal
+      - link " YoToast" [ref=f2e28] [cursor=pointer]:
+        - /url: "#/yo-toast"
+        - generic [ref=f2e29]: 
+        - generic [ref=f2e30]: YoToast
+      - link " YoSnack" [ref=f2e31] [cursor=pointer]:
+        - /url: "#/yo-snack"
+        - generic [ref=f2e32]: 
+        - generic [ref=f2e33]: YoSnack
+      - link " YoImg" [ref=f2e34] [cursor=pointer]:
+        - /url: "#/yo-img"
+        - generic [ref=f2e35]: 
+        - generic [ref=f2e36]: YoImg
+      - link " YoConfirm" [ref=f2e37] [cursor=pointer]:
+        - /url: "#/yo-confirm"
+        - generic [ref=f2e38]: 
+        - generic [ref=f2e39]: YoConfirm
+      - link " Directives" [ref=f2e40] [cursor=pointer]:
+        - /url: "#/directives"
+        - generic [ref=f2e41]: 
+        - generic [ref=f2e42]: Directives
+  - main [ref=f2e43]:
+    - generic [ref=f2e44]:
+      - heading "YoBtn 按钮" [level=1] [ref=f2e45]
+      - paragraph [ref=f2e46]: 带波纹效果的按钮，支持 color / size / type / block / disabled。
+      - generic [ref=f2e47]:
+        - generic [ref=f2e48]: 基础用法
+        - button "默认按钮" [ref=f2e50] [cursor=pointer]
+      - generic [ref=f2e52]:
+        - generic [ref=f2e53]: color 切换
+        - generic [ref=f2e54]:
+          - generic [ref=f2e55]:
+            - generic [ref=f2e56]: color
+            - combobox [ref=f2e57]:
+              - option "primary" [selected]
+              - option "secondary"
+              - option "success"
+              - option "warn"
+              - option "error"
+              - option "gentle"
+            - button "primary 按钮" [ref=f2e58] [cursor=pointer]
+          - generic [ref=f2e60]:
+            - button "primary" [ref=f2e61] [cursor=pointer]
+            - button "secondary" [ref=f2e63] [cursor=pointer]
+            - button "success" [ref=f2e65] [cursor=pointer]
+            - button "warn" [ref=f2e67] [cursor=pointer]
+            - button "error" [ref=f2e69] [cursor=pointer]
+            - button "gentle" [ref=f2e71] [cursor=pointer]
+      - generic [ref=f2e73]:
+        - generic [ref=f2e74]: type 切换
+        - generic [ref=f2e75]:
+          - generic [ref=f2e76]:
+            - generic [ref=f2e77]: type
+            - combobox [ref=f2e78]:
+              - option "appear" [selected]
+              - option "outline"
+              - option "candy"
+              - option "pure"
+            - button "appear" [ref=f2e79] [cursor=pointer]
+          - generic [ref=f2e81]:
+            - button "appear" [ref=f2e82] [cursor=pointer]
+            - button "outline" [ref=f2e84] [cursor=pointer]
+            - button "candy" [ref=f2e86] [cursor=pointer]
+            - button "pure" [ref=f2e88] [cursor=pointer]
+      - generic [ref=f2e90]:
+        - generic [ref=f2e91]: size 切换
+        - generic [ref=f2e92]:
+          - generic [ref=f2e93]:
+            - generic [ref=f2e94]: size
+            - combobox [ref=f2e95]:
+              - option "mini"
+              - option "small"
+              - option "now" [selected]
+              - option "medium"
+              - option "strong"
+              - option "large"
+            - button "now" [ref=f2e96] [cursor=pointer]
+          - generic [ref=f2e98]:
+            - button "mini" [ref=f2e99] [cursor=pointer]
+            - button "small" [ref=f2e101] [cursor=pointer]
+            - button "now" [ref=f2e103] [cursor=pointer]
+            - button "medium" [ref=f2e105] [cursor=pointer]
+            - button "strong" [ref=f2e107] [cursor=pointer]
+            - button "large" [ref=f2e109] [cursor=pointer]
+      - generic [ref=f2e111]:
+        - generic [ref=f2e112]: block / disabled
+        - generic [ref=f2e113]:
+          - button "block 按钮（铺满父容器）" [ref=f2e114] [cursor=pointer]
+          - generic [ref=f2e116]:
+            - button "disabled 按钮" [ref=f2e117] [cursor=pointer]
+            - generic [ref=f2e119]:
+              - checkbox "禁用" [ref=f2e120]
+              - text: 禁用
+      - generic [ref=f2e121]:
+        - generic [ref=f2e122]: round 圆角胶囊
+        - generic [ref=f2e124]:
+          - button "primary round" [ref=f2e125] [cursor=pointer]
+          - button "primary" [ref=f2e127] [cursor=pointer]
+          - button "secondary" [ref=f2e129] [cursor=pointer]
+          - button "success" [ref=f2e131] [cursor=pointer]
+          - button "warn" [ref=f2e133] [cursor=pointer]
+          - button "error" [ref=f2e135] [cursor=pointer]
+          - button "gentle" [ref=f2e137] [cursor=pointer]
+          - button "outline" [ref=f2e139] [cursor=pointer]
+          - button "candy" [ref=f2e141] [cursor=pointer]
+      - generic [ref=f2e143]:
+        - generic [ref=f2e144]: Slots 演示
+        - generic [ref=f2e146]:
+          - button " 带图标" [ref=f2e147] [cursor=pointer]:
+            - generic [ref=f2e148]: 
+            - text: 带图标
+          - button "+1 自定义节点" [ref=f2e150] [cursor=pointer]
+          - button "slot-default" [ref=f2e152] [cursor=pointer]
+      - generic [ref=f2e154]:
+        - generic [ref=f2e155]: Event 演示
+        - generic [ref=f2e156]:
+          - button "点击计数" [ref=f2e157] [cursor=pointer]
+          - text: 点击次数：0

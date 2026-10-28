@@ -16,11 +16,13 @@
 
 ## Props
 
-| Prop | 类型 | 说明 |
-|---|---|---|
-| `visible` | `boolean` | v-model:visible 控制显示 |
-| `title` | `string` | 标题文字 |
-| `width` | `string` | 模态框宽度 |
+| Prop | 类型 | 默认值 | 说明 |
+|---|---|---|---|
+| `visible` | `boolean` | `false` | v-model:visible 控制显示 |
+| `title` | `string` | `""` | 标题文字 |
+| `width` | `string` | - | 模态框宽度 |
+| `showClose` | `boolean` | `true` | 是否显示右上角关闭按钮 |
+| `closeOnClickModal` | `boolean` | `true` | 是否允许点击遮罩背景关闭 |
 
 ## Events
 
@@ -37,5 +39,6 @@
 ## 特性
 
 - 半透明遮罩 + 毛玻璃效果
-- 标题栏右侧关闭按钮
+- 默认右上角显示 pure 关闭按钮（可用 `:show-close="false"` 关闭）
+- 默认点击遮罩背景关闭（可用 `:close-on-click-modal="false"` 关闭）
 - 进入/离开动画

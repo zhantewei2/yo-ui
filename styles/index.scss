@@ -1,4 +1,4 @@
-@use "../new-core-style/lib/main" as *;
+@use "voyo";
 @use "_easing" as *;
 @use "_theme-vars" as *;
 @use "_vars" as *;
@@ -16,4 +16,17 @@
 @use "miniTool";
 @use "switchDown";
 @use "self";
+@use "card";
 @use "component/footerPlate";
+@use "component/input";
+@use "component/select";
+@use "component/option";
+@use "component/switch";
+@use "component/tag";
+@use "component/badge";
+@use "component/divider";
+@use "component/loading";
+@use "component/empty";
+@use "component/avatar";
+
+@use "icons/yui-icon";

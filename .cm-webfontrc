@@ -1,0 +1,8 @@
+{
+  "outputDir": "styles/icons",
+  "imgDir": "styles/icons/svg",
+  "fontName": "yui-icon",
+  "fontClassName": "yui-icon",
+  "formats": ["woff", "woff2"],
+  "base64": false
+}

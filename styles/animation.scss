@@ -25,6 +25,29 @@
   opacity:0;
 }
 
+// suffix 图标互换：进入方原位淡入，离开方 absolute 脱离文档流淡出
+.yo-suffix-enter-active,.yo-suffix-leave-active{
+  transition: all .45s ease-out;
+}
+.yo-suffix-enter-from{
+  transform: scale(.4);
+  opacity:0;
+}
+.yo-suffix-leave-to{
+  transform: scale(.4);
+  opacity:0;
+
+}
+
+.yo-suffix-leave-active{
+  opacity:0;
+}
+.yo-suffix-leave-from{
+  // position: absolute;
+  opacity:1;
+  pointer-events: none;
+}
+
 .yo-an-popup-enter-active{
   transition: all .25s $easeOutBack;
 }

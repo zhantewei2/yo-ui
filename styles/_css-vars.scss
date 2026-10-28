@@ -3,8 +3,8 @@
 
 :root{
   --color-primary: #{$color-primary};
-  --color-primary-hover: #{mix($color-primary,white,70%)};
-  --color-primary-disabled: #{mix($color-primary,white,50%)};
+  --color-primary-hover: #{color.mix($color-primary,white,70%)};
+  --color-primary-disabled: #{color.mix($color-primary,white,50%)};
   --color-primary2: #{$color-primary2};
   --color-secondary: #{$color-secondary};
   --color-success:#07c160;
@@ -13,9 +13,9 @@
   --color-disabled: #ececec;
   --color-gentle:rgb(100,100,100);
   --color-primary-opacity: #{$color-primary-opacity};
-  --color-primary-light:  #{mix($color-primary,white)};
+  --color-primary-light:  #{color.mix($color-primary,white)};
   --color-primary2-light: #52c4e3;
-  --color-secondary-light: #{mix($color-secondary,white)};
+  --color-secondary-light: #{color.mix($color-secondary,white)};
   --color-success-light:#07c160;
   --color-warn-light:#ff976a;
   --color-error-light:#ee0a24;

@@ -1,4 +1,15 @@
+@use "sass:map";
+@use "./_vars" as vars;
 @use "./_mixins" as util;
+
+.voyo-btn{
+  --radius-base: #{map.get(vars.$yo-btn, "radius-base")};
+  --radius-large: #{map.get(vars.$yo-btn, "radius-large")};
+}
+
+.voyo-btn.__round{
+  border-radius: var(--radius-large);
+}
 
 .circle_btn_pure{
   @include util.circle-btn-pure-mixin();
@@ -14,7 +25,7 @@
 
 
 .switch-btn{
-  $radius: if(util.$radius-rounded-style,util.$switch-btn-h,var(--radius-base));
+  $radius: if(sass(util.$radius-rounded-style): util.$switch-btn-h; else: var(--radius-base));
   padding:0 .95em;
   height: util.$switch-btn-h;
   display: flex;

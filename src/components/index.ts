@@ -8,7 +8,18 @@ import Img from './Img.vue'
 import RippleRadio from './rippleRadio.vue'
 import CheckBox from './checkbox.vue'
 import Dropdown from './dropdown.vue'
+import Select from './select.vue'
+import Option from './option.vue'
 import YoConfirm from './yoConfirm.vue'
+import Card from './card.vue'
+import CardHeader from './cardHeader.vue'
+import Switch from './new/switch.vue'
+import Tag from './new/tag.vue'
+import Badge from './new/badge.vue'
+import Divider from './new/divider.vue'
+import Loading from './new/loading.vue'
+import Empty from './new/empty.vue'
+import Avatar from './new/avatar.vue'
 import { RippleDirective } from '../directives/ripple.directive.js'
 import { TooltipDirective } from '../directives/tooltip.directive.js'
 import { ThrottleClickDirective } from '../directives/throttleClick.directive.js'
@@ -26,5 +37,16 @@ export const useComponents = (app: App) => {
   app.component('yo-ripple-radio', RippleRadio)
   app.component('yo-checkbox', CheckBox)
   app.component('yo-dropdown', Dropdown)
+  app.component('yo-select', Select)
+  app.component('yo-option', Option)
   app.component('yo-confirm', YoConfirm)
+  app.component('yo-card', Card)
+  app.component('yo-card-header', CardHeader)
+  app.component('yo-switch', Switch)
+  app.component('yo-tag', Tag)
+  app.component('yo-badge', Badge)
+  app.component('yo-divider', Divider)
+  app.component('yo-loading', Loading)
+  app.component('yo-empty', Empty)
+  app.component('yo-avatar', Avatar)
 }

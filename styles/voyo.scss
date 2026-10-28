@@ -1,0 +1,64 @@
+// @voyo/new-core-style 统一入口：变量覆盖写在这里，必须先于 main 加载
+@use "sass:map";
+@use "./_theme-vars" as theme;
+
+$yo-btn-dark: map.get(theme.$yo-btn, "dark");
+
+// vars 须在首次加载前配置；基底 7 色与 lib/vars.scss 保持一致，dark 为新增
+@use "@voyo/new-core-style/lib/vars" with (
+  $color-various: (
+    primary: var(--color-primary),
+    primary2: var(--color-primary2),
+    secondary: var(--color-secondary),
+    success: var(--color-success),
+    warn: var(--color-warn),
+    error: var(--color-error),
+    gentle: var(--color-gentle),
+    dark: map.get($yo-btn-dark, "bg"),
+  ),
+  $color-font-various: (
+    primary: var(--color-primary-font),
+    primary2: var(--color-primary2-font),
+    secondary: var(--color-secondary-font),
+    success: var(--color-success-font),
+    warn: var(--color-warn-font),
+    error: var(--color-error-font),
+    gentle: var(--color-gentle-font),
+    dark: map.get($yo-btn-dark, "font"),
+  ),
+  $color-border-various: (
+    primary: var(--color-primary),
+    primary2: var(--color-primary2),
+    secondary: var(--color-secondary),
+    success: var(--color-success),
+    warn: var(--color-warn),
+    error: var(--color-error),
+    gentle: var(--color-gentle),
+    dark: map.get($yo-btn-dark, "border"),
+  ),
+  $color-light-various: (
+    primary: var(--color-primary-light),
+    primary2: var(--color-primary2-light),
+    secondary: var(--color-secondary-light),
+    success: var(--color-success-light),
+    warn: var(--color-warn-light),
+    error: var(--color-error-light),
+    gentle: var(--color-gentle-light),
+    dark: map.get($yo-btn-dark, "light"),
+  ),
+  $color-gentle-various: (
+    primary: var(--color-primary-gentle),
+    primary2: var(--color-primary2-gentle),
+    secondary: var(--color-secondary-gentle),
+    success: var(--color-success-gentle),
+    warn: var(--color-warn-gentle),
+    error: var(--color-error-gentle),
+    gentle: var(--color-gentle-gentle),
+    dark: map.get($yo-btn-dark, "gentle"),
+  ),
+);
+@use "@voyo/new-core-style/lib/components-var" with (
+  $voyo-btn-padding: 0 1.2em
+);
+@use "@voyo/new-core-style/lib/main";
+@use "@voyo/new-core-style/lib/components/checkbox/checkbox";

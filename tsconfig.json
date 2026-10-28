@@ -19,6 +19,6 @@
       "~ceaser-easing": ["styles/_easing.scss"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"],
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue", "test/src/**/*.ts", "test/src/**/*.d.ts", "test/src/**/*.vue"],
   "exclude": ["node_modules", "dist"]
 }

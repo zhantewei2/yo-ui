@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'node:path'
 
-export default defineConfig({
+const libraryConfig = defineConfig({
   plugins: [vue()],
   build: {
     lib: {
@@ -29,9 +29,39 @@ export default defineConfig({
     },
   },
   resolve: {
-    alias: {
-      '@voyo/new-core-style': resolve(__dirname, 'new-core-style/lib'),
-      '~@voyo': resolve(__dirname, 'new-core-style'),
+    alias: {},
+  },
+})
+
+const testConfig = defineConfig({
+  root: 'test',
+  base: './',
+  plugins: [vue()],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        loadPaths: [
+          resolve(__dirname, 'node_modules'),
+          resolve(__dirname, 'styles'),
+        ],
+      },
     },
   },
+  server: {
+    port: 5180,
+    host: true,
+    open: false,
+    fs: {
+      allow: [resolve(__dirname)],
+    },
+  },
+  preview: {
+    port: 5180,
+  },
+})
+
+export default defineConfig(({ command, mode }) => {
+  if (command === 'build' && mode !== 'test') return libraryConfig
+  return testConfig
 })

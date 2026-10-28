@@ -1,4 +1,4 @@
-@use "../new-core-style/lib/components-dep" as dep;
+@use "@voyo/new-core-style/lib/components-dep" as dep;
 @use "./_vars" as var;
 @use "sass:map";
 @use "./_mixins" as util;
@@ -17,11 +17,37 @@
 
 .yo-modal{
   @include util.ModalBg();
+  position: relative;
   border-radius: var(--radius-large);
   padding: 1rem;
   min-width: 300px;
   box-shadow: 0 3px 17px -1px var(--shadow-color-tabbar);
 
+}
+.yo-modal-close{
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-font-base);
+  font-size: var(--size-small);
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--radius-base);
+  transition: color .2s ease;
+  &:hover{
+    color: var(--color-font-title);
+  }
+  &:active{
+    opacity: .7;
+  }
 }
 .yo-modal-header{
   padding: 0 0 1rem 0;

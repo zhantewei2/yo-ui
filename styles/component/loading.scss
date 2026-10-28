@@ -1,0 +1,38 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+@keyframes yo-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// 通用 spinner：尺寸跟随 font-size（em），颜色 currentColor，按钮等处直接复用
+.yo-loading-spinner {
+  display: inline-block;
+  width: map.get(vars.$yo-loading, "size");
+  height: map.get(vars.$yo-loading, "size");
+  border: map.get(vars.$yo-loading, "border-width") solid currentColor;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: yo-loading-spin map.get(vars.$yo-loading, "duration") linear infinite;
+}
+
+.yo-loading {
+  display: inline-flex;
+
+  &.__block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: map.get(vars.$yo-loading, "block-min-height");
+    color: var(--color-primary);
+
+    .yo-loading-spinner {
+      width: map.get(vars.$yo-loading, "block-size");
+      height: map.get(vars.$yo-loading, "block-size");
+    }
+  }
+}

@@ -1,15 +1,22 @@
 <template>
   <teleport to="body">
     <transition name="yo-modal">
-      <div class="yo-modal-bg" v-if="props.visible">
+      <div class="yo-modal-bg" v-if="props.visible" @click.self="closeOnClickModal && close()">
         <main :style="{
           width: props.width
         }" class="yo-modal">
-          <header class="flex-v-between yo-modal-header">
+          <button
+            v-if="props.showClose"
+            class="yo-modal-close"
+            type="button"
+            aria-label="close"
+            data-test="modal-close-button"
+            @click="close"
+          >
+            <i class="yui-icon yui-icon-close"></i>
+          </button>
+          <header class="yo-modal-header">
             <span class="yo-modal-header-title">{{title}}</span>
-            <button class="yo-btn-icon __small" @click="close">
-              <i class="za za-close"></i>
-            </button>
           </header>
           <div>
             <slot></slot>
@@ -28,10 +35,14 @@ const props=withDefaults(defineProps<{
   visible: boolean;
   title?: string;
   width?: string;
+  showClose?: boolean;
+  closeOnClickModal?: boolean;
 }>(),{
   "visible": false,
   title: "",
-  width: undefined
+  width: undefined,
+  showClose: true,
+  closeOnClickModal: true
 });
 
 const emits=defineEmits<{
@@ -41,10 +52,6 @@ const emits=defineEmits<{
 const close=()=>{
   emits("update:visible",false);
 }
-
-
-
-
 </script>
 
 <style lang="scss" scoped>

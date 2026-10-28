@@ -1,0 +1,95 @@
+- generic [ref=f1e3]:
+  - complementary [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]: yo-ui
+      - generic [ref=f1e7]: 组件预览
+    - navigation [ref=f1e8]:
+      - link " 首页" [ref=f1e9] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=f1e10]: 
+        - generic [ref=f1e11]: 首页
+      - link " YoBtn" [ref=f1e12] [cursor=pointer]:
+        - /url: "#/yo-btn"
+        - generic [ref=f1e13]: 
+        - generic [ref=f1e14]: YoBtn
+      - link " YoInput" [ref=f1e15] [cursor=pointer]:
+        - /url: "#/yo-input"
+        - generic [ref=f1e16]: 
+        - generic [ref=f1e17]: YoInput
+      - link " YoCheckbox" [ref=f1e18] [cursor=pointer]:
+        - /url: "#/yo-checkbox"
+        - generic [ref=f1e19]: 
+        - generic [ref=f1e20]: YoCheckbox
+      - link " YoDropdown" [ref=f1e21] [cursor=pointer]:
+        - /url: "#/yo-dropdown"
+        - generic [ref=f1e22]: 
+        - generic [ref=f1e23]: YoDropdown
+      - link " YoModal" [ref=f1e24] [cursor=pointer]:
+        - /url: "#/yo-modal"
+        - generic [ref=f1e25]: 
+        - generic [ref=f1e26]: YoModal
+      - link " YoToast" [ref=f1e27] [cursor=pointer]:
+        - /url: "#/yo-toast"
+        - generic [ref=f1e28]: 
+        - generic [ref=f1e29]: YoToast
+      - link " YoSnack" [ref=f1e30] [cursor=pointer]:
+        - /url: "#/yo-snack"
+        - generic [ref=f1e31]: 
+        - generic [ref=f1e32]: YoSnack
+      - link " YoImg" [ref=f1e33] [cursor=pointer]:
+        - /url: "#/yo-img"
+        - generic [ref=f1e34]: 
+        - generic [ref=f1e35]: YoImg
+      - link " YoRippleRadio" [ref=f1e36] [cursor=pointer]:
+        - /url: "#/yo-ripple-radio"
+        - generic [ref=f1e37]: 
+        - generic [ref=f1e38]: YoRippleRadio
+      - link " YoConfirm" [ref=f1e39] [cursor=pointer]:
+        - /url: "#/yo-confirm"
+        - generic [ref=f1e40]: 
+        - generic [ref=f1e41]: YoConfirm
+  - main [ref=f1e42]:
+    - generic [ref=f1e437]:
+      - heading "YoRippleRadio 波纹按钮" [level=1] [ref=f1e438]
+      - paragraph [ref=f1e439]: 支持 color / disabled / disableTrigger 触发 rippleTap 事件。
+      - generic [ref=f1e440]:
+        - generic [ref=f1e441]: 基础用法
+        - generic [ref=f1e442]:
+          - generic [ref=f1e443]: 点击触发 ripple
+          - text: 点击次数：0
+      - generic [ref=f1e444]:
+        - generic [ref=f1e445]: color 切换
+        - generic [ref=f1e446]:
+          - generic [ref=f1e447]:
+            - generic [ref=f1e448]: color
+            - combobox [ref=f1e449]:
+              - option "primary" [selected]
+              - option "secondary"
+              - option "success"
+              - option "warn"
+              - option "error"
+              - option "gentle"
+          - generic [ref=f1e450]:
+            - generic [ref=f1e451]: primary
+            - generic [ref=f1e452]: secondary
+            - generic [ref=f1e453]: success
+            - generic [ref=f1e454]: warn
+            - generic [ref=f1e455]: error
+            - generic [ref=f1e456]: gentle
+      - generic [ref=f1e457]:
+        - generic [ref=f1e458]: disabled / disableTrigger
+        - generic [ref=f1e459]:
+          - generic [ref=f1e460]:
+            - generic [ref=f1e461]: disabled
+            - generic [ref=f1e462]: disableTrigger
+            - generic [ref=f1e463]: 动态 disabled
+          - generic [ref=f1e464]:
+            - checkbox "全局禁用" [ref=f1e465]
+            - text: 全局禁用
+      - generic [ref=f1e466]:
+        - generic [ref=f1e467]: Slot 演示
+        - generic [ref=f1e469]:
+          - generic [ref=f1e470]:
+            - generic [ref=f1e471]: 
+            - text: 带图标
+          - generic [ref=f1e472]: 自定义内容

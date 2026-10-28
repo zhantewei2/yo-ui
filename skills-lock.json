@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "cmwebfont": {
+      "source": "zhantewei2/ztwx-webfont",
+      "sourceType": "github",
+      "skillPath": "skills/cmwebfont/SKILL.md",
+      "computedHash": "774ce6ce4065e8dc645457447eb7ea5ea52ec7b8ef816330caeb03638b347b0d"
+    }
+  }
+}

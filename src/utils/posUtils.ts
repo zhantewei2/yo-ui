@@ -50,9 +50,9 @@ export const decideRect=(btn:HTMLElement,container:HTMLElement,pos:Pos, assignPo
         left= btnRect.left + (btnRect.width - containerWidth)/2;
         top-=distance;
     }else if(pos==="left"){
-        right= btnRect.left;
+        left= btnRect.left - containerWidth;
         top= btnRect.top + (btnRect.height - containerHeight)/2;
-        right+=distance;
+        left-=distance;
     }else if(pos === "bottom"){
         top= btnRect.bottom;
         left= btnRect.left + (btnRect.width - containerWidth)/2;

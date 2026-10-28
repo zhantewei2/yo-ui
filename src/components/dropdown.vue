@@ -37,10 +37,11 @@ import type {AssignPos} from "../utils/posUtils";
 const props=withDefaults(defineProps<{
   position: "top"|"left"|"right"|"bottom",
   preventContentClose?: boolean,
-  assignPos: AssignPos|undefined
+  assignPos?: AssignPos
 }>(),{
   position: "bottom",
   preventContentClose: false,
+  assignPos: undefined,
 });
 
 const emits= defineEmits<{
@@ -114,6 +115,8 @@ const trigger=(e:any)=>{
   !state.show? open():close();
   e['yoFromDropDownBtn']=true;
  }
+
+defineExpose({ open, close, state });
 
 
 </script>

@@ -1,6 +1,6 @@
 @use "sass:map";
 @use "./_vars" as *;
-@use "../new-core-style/lib/components-dep" as dep;
+@use "@voyo/new-core-style/lib/components-dep" as dep;
 @use "./_mixins" as util;
 
 @use "./_easing" as *;
@@ -20,15 +20,6 @@
 }
 .btn-pure{
   background: var(--color-bg2);
-}
-
-
-.yo-card{
-  border-radius: var(--radius-large);
-  background: var(--color-bg);
-  padding: .8em;
-  position:relative;
-  overflow: hidden;
 }
 
 .yo-modal-animation-enter-from{
@@ -70,81 +61,6 @@
   }
 }
 
-%base-input{
-  -webkit-appearance:none;
-  outline:none;
-  border:none;
-  color: var(--color-font-title);
-  font-size: $input-size;
-  &::placeholder{
-    color: var(--color-font-light);
-  }
-}
-%base-input-appear{
-  border-radius: var(--radius-base);
-  background: var(--color-bg3);
-  height: 2.7rem;
-  line-height: 2.7rem;
-  padding: 0 1em;
-  width:100%;
-  color: var(--color-font-content);
-  font-size: 15px;
-}
-
-.yo-input{
-  @extend %base-input-appear;
-  @extend %base-input;
-}
-.yo-input-appear{
-  @extend %base-input-appear;
-  display: flex;
-  border: 1px solid var(--color-after-border);
-  transition: all .25s ease-out;
-  position: relative;
-  @include util.LinearBorder(){
-    @include util.LinearSecondary();
-    opacity: 0;
-    border-radius: var(--radius-base);
-  }
-  &.__focus{
-    &::after{
-      opacity:1;
-    }
-  }
-  ._input{
-    background: transparent;
-    @include dep.Flex-1();
-    @extend %base-input;
-    ._input-placeholder{
-      color: var(--color-font-des);
-    }
-  }
-  ._input-suffix{
-    padding-left: 1em;
-  }
-}
-%base-input-label{
-  font-size: .85em;
-  font-weight: bold;
-  padding-bottom: .5em;
-}
-.yo-input-wrapper{
-  ._label{
-    @extend %base-input-label;
-  }
-  padding-bottom: .8rem;
-}
-
-.yo-input-line{
-  padding-bottom: .5em;
-  display:flex;
-}
-.yo-input-label{
-  @extend %base-input-label;
-}
-.yo-input-container{
-  padding: 0 0 .8em 0;
-}
 .voyo-toast-enter-from{
   transform: translate3d(-50%,100%,0) scale(.8,.8);
   opacity:0;

@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-option{
+  &.__selected{
+    color: var(--color-primary);
+    font-weight: map.get(vars.$yo-option, "selected-weight");
+  }
+  &.__disabled{
+    cursor: not-allowed;
+    color: var(--color-disabled-font);
+    &:hover{
+      background: unset;
+    }
+  }
+}

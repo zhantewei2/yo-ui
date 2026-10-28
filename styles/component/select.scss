@@ -1,0 +1,72 @@
+@use "sass:map";
+@use "../_mixins" as util;
+@use "../_vars" as vars;
+
+.yo-select{
+  cursor: pointer;
+  &.__disabled{
+    cursor: not-allowed;
+    ._input{
+      color: var(--color-disabled-font);
+    }
+  }
+}
+
+.yo-select-box{
+  position: relative;
+}
+
+.yo-select-dropdown{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: map.get(vars.$yo-select, "popup-gap");
+  padding: map.get(vars.$yo-select, "popup-padding");
+  box-shadow: 0 2px 17px -8px var(--shadow-color-tabbar);
+  border-radius: var(--radius-large);
+  z-index: map.get(vars.$yo-indexes, "dropdown");
+  box-sizing: border-box;
+  @include util.DropdownBg();
+  @include util.CoarseFineAllBorder(var(--radius-large), false);
+  // 尺寸跟随 select 的 size：item 行高/内边距均为 em，随 font-size 一起缩放
+  @each $name, $size in vars.$yo-sizes {
+    &.__size-#{$name} {
+      font-size: $size;
+      .yo-dropdown-item {
+        font-size: 1em;
+      }
+    }
+  }
+}
+
+.yo-select-enter-active{
+  transition: all .25s ease-out;
+}
+.yo-select-leave-active{
+  transition: all .15s ease-in;
+}
+.yo-select-enter-from,.yo-select-leave-to{
+  opacity: 0;
+  transform: scale(.95) translate3d(0,-5px,0);
+}
+
+.yo-select-clear{
+  cursor: pointer;
+}
+
+.yo-input-appear[aria-expanded="true"] .yui-icon-arrow-down{
+  transform: translate(-50%,-50%) rotate(180deg) ;
+}
+
+.yo-select-clear-holder{
+  position:relative;
+  width:10px;
+  height: 10px;
+}
+.yo-select-clear-icon{
+  position:absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+}

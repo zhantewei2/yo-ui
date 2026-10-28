@@ -1,0 +1,43 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-switch {
+  width: map.get(vars.$yo-switch, "width");
+  height: map.get(vars.$yo-switch, "height");
+  border-radius: 999px;
+  background: var(--color-bg-disabled);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background map.get(vars.$yo-switch, "duration") ease;
+
+  .yo-switch-thumb {
+    position: absolute;
+    top: 50%;
+    left: .15em;
+    width: map.get(vars.$yo-switch, "thumb-size");
+    height: map.get(vars.$yo-switch, "thumb-size");
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--color-bg-white);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    transition: left map.get(vars.$yo-switch, "duration") ease;
+  }
+
+  &.__active {
+    .yo-switch-thumb {
+      left: calc(100% - 1.15em);
+    }
+  }
+
+  &.__disabled {
+    cursor: not-allowed;
+    opacity: .5;
+  }
+}
+
+@each $name in (primary, secondary, success, warn, error) {
+  .yo-switch.__#{$name}.__active {
+    background: var(--color-#{$name});
+  }
+}

@@ -7,6 +7,9 @@
 ### `list_components`
 列出总指引，返回所有可用组件和指令的概览和导航。无需参数。
 
+### `get_installation_guide`
+返回 `@voyo/yo-ui` 的安装与初始化文档：包安装、样式加载、完整注册 (`app.use(YoUI)`)、按需引入、TS 类型、常见问题。**在用户首次询问"如何引入 yo-ui"时优先调用。** 无需参数。
+
 ### `get_component_doc(topic)`
 根据主题名获取具体文档。参数：
 
@@ -17,9 +20,25 @@
 | `yo-modal` / `modal` | YoModal 模态框组件 |
 | `yo-checkbox` / `checkbox` | YoCheckbox 复选框组件 |
 | `yo-dropdown` / `dropdown` | YoDropdown 下拉菜单组件 |
+| `yo-select` / `select` | YoSelect 选择器组件 |
+| `yo-option` / `option` | YoOption 选项组件 |
+| `yo-switch` / `switch` | YoSwitch 开关组件 |
+| `yo-card` / `card` | YoCard 卡片组件 |
+| `yo-avatar` / `avatar` | YoAvatar 头像组件 |
+| `yo-tag` / `tag` | YoTag 标签组件 |
+| `yo-badge` / `badge` | YoBadge 角标组件 |
+| `yo-divider` / `divider` | YoDivider 分割线组件 |
+| `yo-loading` / `loading` | YoLoading 加载组件 |
+| `yo-empty` / `empty` | YoEmpty 空状态组件 |
 | `yo-img` / `img` | YoImg 懒加载图片组件 |
+| `yo-toast` / `toast` | YoToast 轻提示组件 |
+| `yo-snack` / `snack` | YoSnack 通知条组件 |
+| `yo-confirm` / `confirm` | YoConfirm 确认框组件 |
 | `ripple` / `v-ripple` | v-voyo-ripple 波纹指令 |
 | `tooltip` / `v-tooltip` | v-yo-tooltip 提示气泡指令 |
+| `throttle-click` / `v-throttle-click` | v-yo-throttle-click 节流点击指令 |
+| `utils` | 命令式工具函数汇总 (toast / snack / yoConfirm + 类型) |
+| `advanced` | MdRender 渲染、Swiper 控制器、手势监听 |
 
 ## 安装
 

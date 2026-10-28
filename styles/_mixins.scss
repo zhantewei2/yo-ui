@@ -1,8 +1,8 @@
 @use "sass:math";
 @use "./_vars" as vars;
-@use "../new-core-style/lib/components-dep" as dep;
+@use "@voyo/new-core-style/lib/components-dep" as dep;
 @use "./_easing" as ease;
-@use "../new-core-style/lib/vars" as *;
+@use "@voyo/new-core-style/lib/vars" as *;
 @forward "./_vars";
 
 $send-btn-w:2.5rem;

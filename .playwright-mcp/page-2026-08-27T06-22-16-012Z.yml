@@ -1,0 +1,73 @@
+- generic [ref=f1e3]:
+  - complementary [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]: yo-ui
+      - generic [ref=f1e7]: 组件预览
+    - navigation [ref=f1e8]:
+      - link " 首页" [ref=f1e9] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=f1e10]: 
+        - generic [ref=f1e11]: 首页
+      - link " YoBtn" [ref=f1e12] [cursor=pointer]:
+        - /url: "#/yo-btn"
+        - generic [ref=f1e13]: 
+        - generic [ref=f1e14]: YoBtn
+      - link " YoInput" [ref=f1e15] [cursor=pointer]:
+        - /url: "#/yo-input"
+        - generic [ref=f1e16]: 
+        - generic [ref=f1e17]: YoInput
+      - link " YoCheckbox" [ref=f1e18] [cursor=pointer]:
+        - /url: "#/yo-checkbox"
+        - generic [ref=f1e19]: 
+        - generic [ref=f1e20]: YoCheckbox
+      - link " YoDropdown" [ref=f1e21] [cursor=pointer]:
+        - /url: "#/yo-dropdown"
+        - generic [ref=f1e22]: 
+        - generic [ref=f1e23]: YoDropdown
+      - link " YoModal" [ref=f1e24] [cursor=pointer]:
+        - /url: "#/yo-modal"
+        - generic [ref=f1e25]: 
+        - generic [ref=f1e26]: YoModal
+      - link " YoToast" [ref=f1e27] [cursor=pointer]:
+        - /url: "#/yo-toast"
+        - generic [ref=f1e28]: 
+        - generic [ref=f1e29]: YoToast
+      - link " YoSnack" [ref=f1e30] [cursor=pointer]:
+        - /url: "#/yo-snack"
+        - generic [ref=f1e31]: 
+        - generic [ref=f1e32]: YoSnack
+      - link " YoImg" [ref=f1e33] [cursor=pointer]:
+        - /url: "#/yo-img"
+        - generic [ref=f1e34]: 
+        - generic [ref=f1e35]: YoImg
+      - link " YoRippleRadio" [ref=f1e36] [cursor=pointer]:
+        - /url: "#/yo-ripple-radio"
+        - generic [ref=f1e37]: 
+        - generic [ref=f1e38]: YoRippleRadio
+      - link " YoConfirm" [ref=f1e39] [cursor=pointer]:
+        - /url: "#/yo-confirm"
+        - generic [ref=f1e40]: 
+        - generic [ref=f1e41]: YoConfirm
+  - main [ref=f1e42]:
+    - generic [ref=f1e372]:
+      - heading "YoSnack Snackbar" [level=1] [ref=f1e373]
+      - paragraph [ref=f1e374]:
+        - text: 通过命令式
+        - code [ref=f1e375]: snack(message | params)
+        - text: 触发，支持 warn / info / error 类型。
+      - generic [ref=f1e376]:
+        - generic [ref=f1e377]: 基础用法
+        - generic [ref=f1e379]:
+          - button "默认 snack" [ref=f1e380] [cursor=pointer]
+          - button "info 类型" [ref=f1e382] [cursor=pointer]
+          - button "warn 类型" [ref=f1e384] [cursor=pointer]
+          - button "error 类型" [ref=f1e386] [cursor=pointer]
+      - generic [ref=f1e388]:
+        - generic [ref=f1e389]: duration 切换
+        - generic [ref=f1e391]:
+          - generic [ref=f1e392]: duration (ms)
+          - spinbutton [ref=f1e393]: "3500"
+          - button "触发" [ref=f1e394] [cursor=pointer]
+      - generic [ref=f1e396]:
+        - generic [ref=f1e397]: Params 对象传参
+        - button "对象参数" [ref=f1e399] [cursor=pointer]

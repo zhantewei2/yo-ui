@@ -1,0 +1,27 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: map.get(vars.$yo-tag, "gap");
+  height: map.get(vars.$yo-tag, "height");
+  padding: 0 map.get(vars.$yo-tag, "padding-x");
+  font-size: map.get(vars.$yo-tag, "font-size");
+  border-radius: map.get(vars.$yo-tag, "radius");
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+@each $name in (primary, secondary, success, warn, error, gentle) {
+  .yo-tag.__#{$name} {
+    background: var(--color-#{$name}-gentle);
+    color: var(--color-#{$name});
+  }
+}
+
+.yo-tag-close {
+  cursor: pointer;
+  font-size: .9em;
+}

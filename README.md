@@ -35,13 +35,22 @@ import '@voyo/yo-ui/dist/style.css'
 | YoBtn | `<yo-btn>` | Button with ripple effect |
 | YoInput | `<yo-input>` | Input with label and suffix support |
 | YoCheckbox | `<yo-checkbox>` | Checkbox with ripple radio |
+| YoSwitch | `<yo-switch>` | Switch toggle |
 | YoDropdown | `<yo-dropdown>` | Dropdown with positioning |
+| YoSelect | `<yo-select>` | Single-select picker |
+| YoOption | `<yo-option>` | Option of YoSelect |
 | YoModal | `<yo-modal>` | Modal dialog |
 | YoToast | `<yo-toast>` | Toast notifications |
 | YoSnack | `<yo-snack>` | Snackbar notifications |
 | YoImg | `<yo-img>` | Lazy-loaded image with intersection observer |
-| YoRippleRadio | `<yo-ripple-radio>` | Ripple radio button |
 | YoConfirm | `<yo-confirm>` | Confirm dialog |
+| YoCard | `<yo-card>` | Card container |
+| YoAvatar | `<yo-avatar>` | Avatar with fallback |
+| YoTag | `<yo-tag>` | Tag label |
+| YoBadge | `<yo-badge>` | Badge / dot |
+| YoDivider | `<yo-divider>` | Divider line |
+| YoLoading | `<yo-loading>` | Loading spinner |
+| YoEmpty | `<yo-empty>` | Empty / error state |
 | MdRender | `<md-render>` | Markdown renderer |
 
 ### Directives

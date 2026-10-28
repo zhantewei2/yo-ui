@@ -7,12 +7,10 @@
       }"
     >
       <div class="voyo-checkbox-frame abs-full"
-        :class="[
-            props.modelValue? 'voyo-bg-'+props.color: '',
-            props.modelValue? 'voyo-color-'+props.color: ''
-        ]"
+        :class="props.modelValue? 'voyo-bg-'+props.color: ''"
       >
         <div class="voyo-checkbox-selected abs-full" v-if="props.modelValue">
+          <i class="yui-icon yui-icon-check"></i>
         </div>
         <ripple-radio :color="props.color"  :disabled="props.disabled" />
       </div>
@@ -58,7 +56,14 @@ const methods={
   user-select: none;
 }
 .voyo-checkbox-selected{
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M416.832 798.08C400.64 798.08 384.512 791.872 372.16 779.52L119.424 525.76C94.784 500.992 94.784 460.8 119.424 436.032 144.128 411.264 184.128 411.264 208.768 436.032L416.832 644.928 814.4 245.76C839.04 220.928 879.04 220.928 903.744 245.76 928.384 270.528 928.384 310.656 903.744 335.424L461.504 779.52C449.152 791.872 432.96 798.08 416.832 798.08Z' fill='white'/%3E%3C/svg%3E");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.voyo-checkbox-selected .yui-icon{
+  color: #fff;
+  font-size: 75%;
+  line-height: 1;
 }
 .voyo-checkbox{
   --radius-base: 2px;
@@ -71,5 +76,6 @@ const methods={
 }
 .voyo-checkbox-frame{
   border: 1px solid;
+  color: var(--color-white);
 }
 </style>

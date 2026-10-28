@@ -1,0 +1,30 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-divider {
+  display: flex;
+  align-items: center;
+  margin: map.get(vars.$yo-divider, "margin");
+
+  ._line {
+    flex: 1;
+    height: 1px;
+    background: map.get(vars.$yo-divider, "color");
+  }
+
+  ._text {
+    padding: 0 map.get(vars.$yo-divider, "text-gap");
+    color: var(--color-font-des);
+    font-size: var(--size-small);
+    white-space: nowrap;
+  }
+
+  &.__vertical {
+    display: inline-block;
+    width: 1px;
+    height: 1.2em;
+    margin: 0 .6rem;
+    vertical-align: middle;
+    background: map.get(vars.$yo-divider, "color");
+  }
+}

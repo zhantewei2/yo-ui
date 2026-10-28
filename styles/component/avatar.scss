@@ -1,0 +1,29 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-avatar {
+  width: map.get(vars.$yo-avatar, "size");
+  height: map.get(vars.$yo-avatar, "size");
+  border-radius: map.get(vars.$yo-avatar, "radius");
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg8);
+  color: var(--color-font-des);
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @each $name, $size in vars.$yo-sizes {
+    &.__size-#{$name} {
+      font-size: $size;
+    }
+  }
+}

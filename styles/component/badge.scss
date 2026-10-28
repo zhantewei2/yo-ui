@@ -1,0 +1,38 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-badge-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.yo-badge {
+  position: absolute;
+  top: map.get(vars.$yo-badge, "offset");
+  right: map.get(vars.$yo-badge, "offset");
+  height: map.get(vars.$yo-badge, "height");
+  min-width: map.get(vars.$yo-badge, "height");
+  padding: 0 map.get(vars.$yo-badge, "padding-x");
+  font-size: map.get(vars.$yo-badge, "font-size");
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: var(--color-secondary-font);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1;
+  white-space: nowrap;
+
+  // 无包裹内容时独立展示，不做角标定位
+  &:only-child {
+    position: static;
+  }
+
+  &.__dot {
+    width: map.get(vars.$yo-badge, "dot-size");
+    height: map.get(vars.$yo-badge, "dot-size");
+    min-width: 0;
+    padding: 0;
+  }
+}
