@@ -1,5 +1,6 @@
 <template>
   <div
+    v-show="visible"
     class="yo-dropdown-item yo-option"
     :class="cls"
     role="option"
@@ -43,6 +44,8 @@ const cls = computed(() => ({
   '__selected': ctx?.isSelected(props.value) ?? false,
   '__disabled': props.disabled,
 }))
+
+const visible = computed(() => ctx?.isVisible(displayText.value) ?? true)
 
 const onClick = () => {
   if (props.disabled) return

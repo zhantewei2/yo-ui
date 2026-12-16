@@ -12,15 +12,10 @@
   }
 }
 
-.yo-select-box{
-  position: relative;
-}
-
 .yo-select-dropdown{
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
+  position: fixed;
+  max-height: map.get(vars.$yo-select, "popup-max-height");
+  overflow-y: auto;
   margin-top: map.get(vars.$yo-select, "popup-gap");
   padding: map.get(vars.$yo-select, "popup-padding");
   box-shadow: 0 2px 17px -8px var(--shadow-color-tabbar);

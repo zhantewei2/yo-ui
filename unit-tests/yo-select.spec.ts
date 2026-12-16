@@ -10,6 +10,7 @@ const settle = async () => {
   await nextTick()
 }
 const items = () => Array.from(document.querySelectorAll<HTMLElement>('.yo-option'))
+const dropdown = () => document.querySelector<HTMLElement>('.yo-select-dropdown')!
 
 describe('yo-select', () => {
   it('未展开时根据初始 modelValue 回显对应 label', async () => {
@@ -24,7 +25,7 @@ describe('yo-select', () => {
     })
     await settle()
     expect(w.find('.yo-input-appear').text()).toContain('选项零')
-    expect(w.find('.yo-select-dropdown').isVisible()).toBe(false)
+    expect(dropdown().style.display).toBe('none')
     w.unmount()
   })
 
@@ -33,14 +34,27 @@ describe('yo-select', () => {
       attachTo: document.body,
       slots: { default: () => [h(Option, { value: '1', label: 'A' })] },
     })
-    const dropdown = w.find('.yo-select-dropdown')
-    expect(dropdown.isVisible()).toBe(false)
+    const el = dropdown()
+    const box = w.find('.yo-select-box').element as HTMLElement
+    Object.defineProperty(box, 'offsetWidth', { value: 200 })
+    Object.defineProperties(el, { offsetWidth: { value: 200 }, offsetHeight: { value: 100 } })
+    Object.defineProperties(document.documentElement, {
+      clientWidth: { value: 1024, configurable: true },
+      clientHeight: { value: 768, configurable: true },
+    })
+    box.getBoundingClientRect = () => ({ top: 100, bottom: 140, left: 60, width: 200 } as DOMRect)
+    expect(document.body.contains(el)).toBe(true)
+    expect(w.element.contains(el)).toBe(false)
+    expect(el.style.display).toBe('none')
     await w.find('.yo-input-appear').trigger('click')
     await settle()
-    expect(dropdown.isVisible()).toBe(true)
+    expect(el.style.display).not.toBe('none')
+    expect(el.style.width).toBe('200px')
+    expect(el.style.left).toBe('60px')
+    expect(el.style.top).toBe('140px')
     document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await settle()
-    expect(dropdown.isVisible()).toBe(false)
+    expect(el.style.display).toBe('none')
     w.unmount()
   })
 
@@ -68,7 +82,7 @@ describe('yo-select', () => {
     items()[0].click()
     await settle()
     expect(w.find('.yo-input-appear').text()).toContain('选项一')
-    expect(w.find('.yo-select-dropdown').isVisible()).toBe(false)
+    expect(dropdown().style.display).toBe('none')
     w.unmount()
   })
 
@@ -88,7 +102,7 @@ describe('yo-select', () => {
     })
     await w.find('.yo-input-appear').trigger('click')
     await settle()
-    expect(w.find('.yo-select-dropdown').classes()).toContain('__size-mini')
+    expect(dropdown().classList.contains('__size-mini')).toBe(true)
     w.unmount()
   })
 

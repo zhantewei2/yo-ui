@@ -1,7 +1,16 @@
 <template>
   <div class="page">
     <h1 class="page-title">YoSelect 选择器</h1>
-    <p class="lead">替代原生下拉框：yo-input 外观触发器 + relative/absolute 同宽弹层，选项为 yo-option。</p>
+    <p class="lead">替代原生下拉框：yo-input 外观触发器 + teleport/fixed 同宽弹层，选项为 yo-option。</p>
+
+    <yo-card>
+      <yo-card-header>筛选模式 / 长列表滚动</yo-card-header>
+      <div class="yo-card-body">
+        <yo-select v-model="value9" filterable placeholder="请选择或输入筛选">
+          <yo-option v-for="i in 20" :key="i" :value="`${i}`" :label="`选项 ${i}`" />
+        </yo-select>
+      </div>
+    </yo-card>
 
     <yo-card>
       <yo-card-header>基础单选</yo-card-header>
@@ -61,6 +70,7 @@
         <div class="output">value：{{ value4 || '-' }}</div>
       </div>
     </yo-card>
+
   </div>
 </template>
 
@@ -75,6 +85,7 @@ const value5 = ref('')
 const value6 = ref('')
 const value7 = ref('')
 const value8 = ref('')
+const value9 = ref('')
 
 const state = reactive({
   lastEvent: '',

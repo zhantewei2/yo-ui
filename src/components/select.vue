@@ -1,7 +1,7 @@
 <template>
   <div ref="rootEl" class="yo-select yo-input-wrapper" :class="{ '__disabled': props.disabled }">
     <div class="_label" v-if="props.label">{{ props.label }}</div>
-    <div class="yo-select-box" @mouseenter="state.hover = true" @mouseleave="state.hover = false">
+    <div ref="boxEl" class="yo-select-box" @mouseenter="state.hover = true" @mouseleave="state.hover = false">
       <div
         class="yo-input-appear"
         :class="{ '__focus': state.show, [sizeCls]: !!sizeCls }"
@@ -10,7 +10,19 @@
         :aria-disabled="props.disabled || undefined"
         @click="onTriggerClick"
       >
-        <span class="_input" :class="{ '__placeholder': !selectedLabel }">
+        <input
+          v-if="props.filterable"
+          ref="filterEl"
+          v-model="filterValue"
+          class="_input"
+          type="text"
+          :readonly="!state.show"
+          :disabled="props.disabled"
+          :placeholder="state.show && selectedLabel ? selectedLabel : props.placeholder"
+          autocomplete="off"
+          @click.stop="onFilterClick"
+        />
+        <span v-else class="_input" :class="{ '__placeholder': !selectedLabel }">
           <span v-if="!selectedLabel" class="_input-placeholder">{{ props.placeholder }}</span>
           <template v-else>{{ selectedLabel }}</template>
         </span>
@@ -32,18 +44,27 @@
           </span>
         </span>
       </div>
+    </div>
+    <teleport to="body">
       <transition name="yo-select">
-        <div v-show="state.show" class="yo-select-dropdown" :class="{ [sizeCls]: !!sizeCls }" @click.stop>
+        <div
+          v-show="state.show"
+          ref="dropdownEl"
+          class="yo-select-dropdown"
+          :class="{ [sizeCls]: !!sizeCls }"
+          @click.stop
+        >
           <slot></slot>
         </div>
       </transition>
-    </div>
+    </teleport>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { reactive, computed, provide, watch, onMounted, onUnmounted, ref } from 'vue'
+import { reactive, computed, provide, watch, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { YoIconArrowDown, YoIconClose } from './yo-icon'
+import { assignStyle, decideRect, decideTransformOrigin } from '../utils/posUtils'
 import { YO_SELECT_KEY } from './selectContext'
 import type { SelectOptionReg } from './selectContext'
 
@@ -53,11 +74,13 @@ const props = withDefaults(defineProps<{
   label?: string
   disabled?: boolean
   clear?: boolean
+  filterable?: boolean
   size?: 'mini' | 'small' | 'now' | 'medium' | 'strong' | 'large'
 }>(), {
   modelValue: '',
   disabled: false,
   clear: true,
+  filterable: false,
 })
 
 const emits = defineEmits<{
@@ -69,10 +92,14 @@ const emits = defineEmits<{
 const sizeCls = computed(() => (props.size ? '__size-' + props.size : ''))
 
 const rootEl = ref<HTMLElement | null>(null)
+const boxEl = ref<HTMLElement | null>(null)
+const dropdownEl = ref<HTMLElement | null>(null)
+const filterEl = ref<HTMLInputElement | null>(null)
 
 const state = reactive({
   show: false,
   hover: false,
+  keyword: '',
   options: [] as SelectOptionReg[],
   cached: null as { value: string; label: string } | null,
 })
@@ -88,6 +115,11 @@ const selectedLabel = computed(() => {
   if (opt) return opt.label()
   if (state.cached && state.cached.value === value) return state.cached.label
   return value
+})
+
+const filterValue = computed({
+  get: () => state.show ? state.keyword : selectedLabel.value,
+  set: (value: string) => { state.keyword = value },
 })
 
 watch(() => props.modelValue, (value) => {
@@ -111,15 +143,36 @@ const unregister = (value: string) => {
 
 const isSelected = (value: string) => value === props.modelValue
 
+const isVisible = (label: string) => {
+  const keyword = state.keyword.trim().toLowerCase()
+  return !keyword || label.toLowerCase().includes(keyword)
+}
+
+const updatePosition = () => {
+  const box = boxEl.value
+  const dropdown = dropdownEl.value
+  if (!box || !dropdown) return
+  dropdown.style.width = `${box.offsetWidth}px`
+  // 间距由 SCSS 的 popup-gap 控制
+  assignStyle(dropdown, decideRect(box, dropdown, 'bottom', undefined, 0))
+  dropdown.style.transformOrigin = decideTransformOrigin('bottom', dropdown)
+}
+
 const open = () => {
   if (props.disabled || state.show) return
+  state.keyword = ''
   state.show = true
+  nextTick(() => {
+    updatePosition()
+    filterEl.value?.focus()
+  })
   emits('open')
 }
 
 const close = () => {
   if (!state.show) return
   state.show = false
+  state.keyword = ''
   emits('close')
 }
 
@@ -135,12 +188,17 @@ provide(YO_SELECT_KEY, {
   unregister,
   select: handleSelect,
   isSelected,
+  isVisible,
 })
 
 const clearValue = () => {
   if (props.disabled) return
   state.cached = null
   emits('update:modelValue', '')
+}
+
+const onFilterClick = () => {
+  if (!state.show) open()
 }
 
 const onTriggerClick = () => {
