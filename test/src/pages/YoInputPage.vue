@@ -65,6 +65,32 @@
     </yo-card>
 
     <yo-card>
+      <yo-card-header>type 原生类型</yo-card-header>
+      <div class="yo-card-body">
+        <div class="field">
+          <yo-input v-model="state.typeNum" type="number" clear placeholder="type=number" />
+        </div>
+        <div class="field">
+          <yo-input v-model="state.typePwd" type="password" placeholder="type=password" />
+        </div>
+        <div class="output">typeNum: {{ state.typeNum }}</div>
+        <div class="output">typePwd: {{ state.typePwd }}</div>
+      </div>
+    </yo-card>
+
+    <yo-card>
+      <yo-card-header>linearBorder 炫彩边框</yo-card-header>
+      <div class="yo-card-body">
+        <yo-input v-model="state.linearVal" :linear-border="state.linearBorder" placeholder="炫彩流动边框（focus 时停流光变描边）" />
+        <label class="check">
+          <input type="checkbox" v-model="state.linearBorder" />
+          开启炫彩边框
+        </label>
+        <yo-input v-model="state.colorVal" color="secondary" placeholder="focus 态 secondary 描边" />
+      </div>
+    </yo-card>
+
+    <yo-card>
       <yo-card-header>Event</yo-card-header>
       <div class="yo-card-body">
         <yo-input v-model="state.eventVal" placeholder="focus 计数" data-test="input-event" />
@@ -92,6 +118,11 @@ const state = reactive({
   size4: '',
   size5: '',
   size6: '',
+  typeNum: '',
+  typePwd: '',
+  linearVal: '',
+  linearBorder: true,
+  colorVal: '',
 })
 </script>
 
@@ -105,7 +136,7 @@ const state = reactive({
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }
@@ -115,6 +146,14 @@ const state = reactive({
 .output {
   margin-top: 12px;
   font-size: 13px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--color-font-content);
 }
 </style>

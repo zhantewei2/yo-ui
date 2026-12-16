@@ -11,18 +11,14 @@
 }
 
 .yo-card-header{
-  position: relative;
   padding: map.get(vars.$yo-card, "header-padding-y") map.get(vars.$yo-card, "padding");
-  &::after{
-    content: "";
-    position: absolute;
-    left: map.get(vars.$yo-card, "header-border-inset");
-    right: map.get(vars.$yo-card, "header-border-inset");
-    bottom: 0;
-    height: 1px;
-    background: var(--color-after-border);
-    transform: scaleY(0.5);
-  }
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.yo-card-header-right{
+  margin-left: auto;
 }
 
 .yo-card-body{

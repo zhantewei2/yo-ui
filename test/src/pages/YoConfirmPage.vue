@@ -136,12 +136,12 @@ const asyncConfirm = async () => {
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }
 .lead code {
-  background: var(--color-bg8, rgb(248, 248, 248));
+  background: var(--color-bg8);
   padding: 2px 6px;
   border-radius: 3px;
   font-family: monospace;
@@ -155,6 +155,6 @@ const asyncConfirm = async () => {
 .output {
   margin-top: 8px;
   font-size: 13px;
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
 }
 </style>

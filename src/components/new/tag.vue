@@ -1,16 +1,17 @@
 <template>
   <span class="yo-tag" :class="'__' + props.color">
     <slot></slot>
-    <i
+    <yo-icon-close
       v-if="props.closable"
-      class="yui-icon yui-icon-close yo-tag-close"
+      class="yo-tag-close"
       @click.stop="emits('close')"
-    ></i>
+    />
   </span>
 </template>
 
 <script setup lang="ts">
 import { withDefaults } from "vue";
+import { YoIconClose } from "../yo-icon";
 
 const props = withDefaults(defineProps<{
   color?: string;

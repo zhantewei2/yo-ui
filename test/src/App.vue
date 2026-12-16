@@ -5,7 +5,7 @@
         <div class="logo">yo-ui</div>
         <div class="subtitle">组件预览
 
-          <i class="yui-icon yui-icon-close"> </i>
+          <yo-icon-close />
         </div>
       </div>
       <nav class="nav">
@@ -16,6 +16,10 @@
         <RouterLink to="/yo-btn" class="nav-item" active-class="active">
           <i class="fa-solid fa-square"></i>
           <span>YoBtn</span>
+        </RouterLink>
+        <RouterLink to="/yo-card" class="nav-item" active-class="active">
+          <i class="fa-regular fa-square-full"></i>
+          <span>YoCard</span>
         </RouterLink>
         <RouterLink to="/yo-input" class="nav-item" active-class="active">
           <i class="fa-solid fa-i-cursor"></i>
@@ -81,6 +85,22 @@
           <i class="fa-regular fa-user"></i>
           <span>YoAvatar</span>
         </RouterLink>
+        <RouterLink to="/yo-md-render" class="nav-item" active-class="active">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>MdRender</span>
+        </RouterLink>
+        <RouterLink to="/yo-drawer" class="nav-item" active-class="active">
+          <i class="fa-solid fa-table-columns"></i>
+          <span>YoDrawer</span>
+        </RouterLink>
+        <RouterLink to="/yo-icon" class="nav-item" active-class="active">
+          <i class="fa-solid fa-icons"></i>
+          <span>YoIcon</span>
+        </RouterLink>
+        <RouterLink to="/yo-tab-btns" class="nav-item" active-class="active">
+          <i class="fa-solid fa-toggle-off"></i>
+          <span>YoTabBtns</span>
+        </RouterLink>
         <RouterLink to="/directives" class="nav-item" active-class="active">
           <i class="fa-solid fa-magic"></i>
           <span>Directives</span>
@@ -95,6 +115,7 @@
 
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { YoIconClose } from '../../src'
 </script>
 
 <style scoped>
@@ -104,8 +125,8 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 .sidebar {
   width: 240px;
-  background: var(--color-bg, white);
-  border-right: 1px solid var(--color-after-border, rgb(230, 230, 230));
+  background: var(--color-bg);
+  border-right: 1px solid var(--color-after-border);
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -115,16 +136,16 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 .sidebar-header {
   padding: 24px 20px 16px;
-  border-bottom: 1px solid var(--color-after-border, rgb(230, 230, 230));
+  border-bottom: 1px solid var(--color-after-border);
 }
 .logo {
   font-size: 22px;
   font-weight: 700;
-  color: var(--color-primary, #2c698d);
+  color: var(--color-primary);
 }
 .subtitle {
   font-size: 12px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
   margin-top: 4px;
 }
 .nav {
@@ -137,17 +158,17 @@ import { RouterLink, RouterView } from 'vue-router'
   align-items: center;
   gap: 12px;
   padding: 10px 20px;
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   text-decoration: none;
   font-size: 14px;
   transition: background 0.15s;
 }
 .nav-item:hover {
-  background: var(--color-bg-hover, rgba(25, 25, 25, 0.06));
+  background: var(--color-bg-hover);
 }
 .nav-item.active {
-  background: var(--color-primary-gentle, rgba(44, 105, 141, 0.15));
-  color: var(--color-primary, #2c698d);
+  background: var(--color-primary-gentle);
+  color: var(--color-primary);
   font-weight: 600;
 }
 .nav-item i {

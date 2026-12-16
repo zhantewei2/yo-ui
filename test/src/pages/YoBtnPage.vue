@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <h1 class="page-title">YoBtn 按钮</h1>
-    <p class="lead">带波纹效果的按钮，支持 color / size / type / block / disabled。</p>
+    <p class="lead">带波纹效果的按钮，支持 color / size / type / linear / block / disabled。</p>
 
     <yo-card>
       <yo-card-header>基础用法</yo-card-header>
@@ -38,6 +38,22 @@
         </div>
         <div class="variant-row">
           <yo-btn v-for="t in typeOptions" :key="t" :type="t" :color="state.color" @click="onClick">{{ t }}</yo-btn>
+        </div>
+      </div>
+    </yo-card>
+
+    <yo-card>
+      <yo-card-header>linear 渐变</yo-card-header>
+      <div class="yo-card-body">
+        <div class="variant-row">
+          <yo-btn linear dots @click="onClick">linear dots</yo-btn>
+          <yo-btn linear @click="onClick">linear 纯渐变</yo-btn>
+          <yo-btn linear dots round @click="onClick">linear dots round</yo-btn>
+          <yo-btn linear dots :disabled="state.disabled" @click="onClick">linear disabled</yo-btn>
+          <label class="check">
+            <input type="checkbox" v-model="state.disabled" />
+            禁用
+          </label>
         </div>
       </div>
     </yo-card>
@@ -91,16 +107,16 @@
       <div class="yo-card-body">
         <div class="variant-row">
           <yo-btn icon v-for="s in sizeOptions" :key="'icon-'+s" :size="s" @click="onClick">
-            <i class="yui-icon yui-icon-car"></i>
+            <yo-icon-car />
           </yo-btn>
         </div>
         <div class="variant-row">
           <yo-btn icon v-for="c in colorOptions" :key="'icon-c-'+c" :color="c" @click="onClick">
-            <i class="yui-icon yui-icon-car"></i>
+            <yo-icon-car />
           </yo-btn>
-          <yo-btn icon type="outline" @click="onClick"><i class="yui-icon yui-icon-close"></i></yo-btn>
-          <yo-btn icon type="candy" color="success" @click="onClick"><i class="yui-icon yui-icon-check"></i></yo-btn>
-          <yo-btn icon disabled @click="onClick"><i class="yui-icon yui-icon-car"></i></yo-btn>
+          <yo-btn icon type="outline" @click="onClick"><yo-icon-close /></yo-btn>
+          <yo-btn icon type="candy" color="success" @click="onClick"><yo-icon-check /></yo-btn>
+          <yo-btn icon disabled @click="onClick"><yo-icon-car /></yo-btn>
         </div>
       </div>
     </yo-card>
@@ -110,7 +126,7 @@
       <div class="yo-card-body">
         <div class="variant-row">
           <yo-btn color="primary" @click="onClick">
-            <i class="yui-icon yui-icon-car" style="margin-right:6px"></i>
+            <yo-icon-car style="margin-right:6px" />
             带图标
           </yo-btn>
           <yo-btn color="success" @click="onClick">
@@ -140,6 +156,7 @@
 
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { YoIconCar, YoIconCheck, YoIconClose } from '../../../src'
 
 const colorOptions = ['dark', 'primary', 'secondary', 'success', 'warn', 'error', 'gentle']
 const typeOptions = ['appear', 'outline', 'candy', 'pure']
@@ -168,7 +185,7 @@ const onClick = () => {
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }
@@ -181,7 +198,7 @@ const onClick = () => {
 .label {
   width: 60px;
   font-size: 13px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
 }
 .variant-row {
   display: flex;
@@ -194,11 +211,11 @@ const onClick = () => {
   align-items: center;
   gap: 4px;
   font-size: 13px;
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
 }
 .counter {
   margin-left: 12px;
   font-size: 13px;
-  color: var(--color-primary, #2c698d);
+  color: var(--color-primary);
 }
 </style>

@@ -72,7 +72,7 @@ const state = reactive({
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }
@@ -86,6 +86,6 @@ const state = reactive({
 .output {
   margin-top: 12px;
   font-size: 13px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
 }
 </style>

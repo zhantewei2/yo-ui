@@ -52,7 +52,7 @@ const state = reactive({ retried: false })
 <style scoped>
 .page { max-width: 720px; }
 .page-title { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
-.lead { color: var(--color-font-content, #666); font-size: 14px; margin: 0 0 24px; line-height: 1.6; }
+.lead { color: var(--color-font-content); font-size: 14px; margin: 0 0 24px; line-height: 1.6; }
 .lead code { background: var(--color-bg8); padding: 2px 6px; border-radius: 3px; font-size: 13px; color: var(--color-primary); }
-.output { margin-top: 12px; font-size: 13px; color: var(--color-font-des, #889297); }
+.output { margin-top: 12px; font-size: 13px; color: var(--color-font-des); }
 </style>

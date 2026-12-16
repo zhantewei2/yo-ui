@@ -37,7 +37,7 @@ snack(message: string | SnackParams): void
 | 字段 | 类型 | 默认 | 说明 |
 |---|---|---|---|
 | `message` | `string` | 必填 | 文本 |
-| `type` | `'warn' \| 'info'` | `'warn'` | 图标 |
+| `type` | `'warn' \| 'info' \| 'error'` | `'warn'` | 图标 |
 | `duration` | `number` | `3500` | 持续毫秒 |
 
 ## yoConfirm
@@ -69,3 +69,11 @@ import type {
 ```
 
 `ColorType`：`'primary' | 'secondary' | 'warn' | 'error' | 'success' | 'gentle'`
+
+## 工具函数子路径
+
+`src/utils` 下的全部工具函数（`debounceTimeFactory`、`throttleTimeFactory`、`copyTextToClipboard`、`IsMobile`、`QueueRun`、`ScrollAn` 等）都可从 `@voyo/yo-ui/utils` 引入：
+
+```ts
+import { debounceTimeFactory, copyTextToClipboard } from '@voyo/yo-ui/utils'
+```

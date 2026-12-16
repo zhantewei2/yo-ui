@@ -61,4 +61,4 @@ $yo-btn-dark: map.get(theme.$yo-btn, "dark");
   $voyo-btn-padding: 0 1.2em
 );
 @use "@voyo/new-core-style/lib/main";
-@use "@voyo/new-core-style/lib/components/checkbox/checkbox";
+@use "@voyo/new-core-style/lib/components/ripple-radio";

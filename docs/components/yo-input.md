@@ -14,6 +14,10 @@
 </yo-input>
 
 <yo-input v-model="value" clear placeholder="支持一键清空" />
+
+<yo-input v-model="value" type="number" placeholder="只能输入数字" />
+
+<yo-input v-model="value" type="password" placeholder="请输入密码" />
 ```
 
 ## Props
@@ -25,7 +29,20 @@
 | `placeholder` | `string` | 占位符 |
 | `asBtn` | `boolean` | 显示为按钮样式 |
 | `clear` | `boolean` | 是否显示一键清空按钮，默认 `false` |
+| `linearBorder` | `boolean` | 炫彩流动边框（conic 渐变环绕描边），默认 `false`，传 `true` 常显，与焦点状态无关 |
+| `color` | `'primary'\|'secondary'` | focus 态描边颜色，默认 `'primary'`；仅影响 focus 态边框，不影响其他状态 |
 | `size` | `'mini'\|'small'\|'now'\|'medium'\|'strong'\|'large'` | 尺寸，与 yo-btn 的 size 对齐；不传为默认尺寸 |
+| `type` | `string` | 原生 input 的 type 属性（如 `number` / `password`），默认 `"text"`；纯透传，非法值由浏览器按 HTML 标准回退为 `text`；`asBtn` 模式下无效；`v-model` 始终为 `string` |
+
+### linearBorder 炫彩边框 / focus 描边
+
+```vue
+<yo-input v-model="v" linear-border placeholder="炫彩流动边框" />
+<yo-input v-model="v" color="secondary" placeholder="focus 时 secondary 描边" />
+```
+
+- `linearBorder`：conic 渐变（primary2 → secondary → primary）绕胶囊边框旋转，常显，与焦点无关
+- **focus 态**：边框变为 `color` 指定的主题色描边（默认 `primary`）；若开了 `linearBorder`，focus 时流光停止，同样变为该主题色描边，失焦后流光恢复
 
 ### size 尺寸
 

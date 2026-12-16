@@ -13,7 +13,7 @@
             data-test="modal-close-button"
             @click="close"
           >
-            <i class="yui-icon yui-icon-close"></i>
+            <yo-icon-close />
           </button>
           <header class="yo-modal-header">
             <span class="yo-modal-header-title">{{title}}</span>
@@ -28,7 +28,9 @@
 </template>
 
 <script lang="ts" setup>
-import {withDefaults} from "vue";
+import {withDefaults, watch, onUnmounted} from "vue";
+import { YoIconClose } from "./yo-icon";
+import { overlayStack, type OverlayItem } from "../utils/overlayStack";
 
 
 const props=withDefaults(defineProps<{
@@ -37,12 +39,14 @@ const props=withDefaults(defineProps<{
   width?: string;
   showClose?: boolean;
   closeOnClickModal?: boolean;
+  closeOnEsc?: boolean;
 }>(),{
   "visible": false,
   title: "",
   width: undefined,
   showClose: true,
-  closeOnClickModal: true
+  closeOnClickModal: true,
+  closeOnEsc: true
 });
 
 const emits=defineEmits<{
@@ -52,6 +56,25 @@ const emits=defineEmits<{
 const close=()=>{
   emits("update:visible",false);
 }
+
+// ESC 关闭由 overlayStack 总控统一调度（LIFO），组件自身不监听键盘事件
+let stackItem: OverlayItem | null = null;
+
+watch(() => props.visible, (v) => {
+  if (v) {
+    if (props.closeOnEsc) {
+      stackItem = { close };
+      overlayStack.push(stackItem);
+    }
+  } else if (stackItem) {
+    overlayStack.pop(stackItem);
+    stackItem = null;
+  }
+}, { immediate: true });
+
+onUnmounted(() => {
+  if (stackItem) overlayStack.pop(stackItem);
+});
 </script>
 
 <style lang="scss" scoped>

@@ -1,0 +1,70 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-tab-btns{
+  --yo-tab-btns-radius: #{map.get(vars.$yo-tab-btns, "radius")};
+  --yo-tab-btns-bg: #{map.get(vars.$yo-tab-btns, "bg")};
+  --yo-tab-btns-active-bg: #{map.get(vars.$yo-tab-btns, "active-bg")};
+  --yo-tab-btns-active-shadow: #{map.get(vars.$yo-tab-btns, "active-shadow")};
+  --yo-tab-btns-font-size: #{map.get(vars.$yo-tab-btns, "font-size")};
+  --yo-tab-btns-btn-height: #{map.get(vars.$yo-tab-btns, "btn-height")};
+  --yo-tab-btns-btn-padding: #{map.get(vars.$yo-tab-btns, "btn-padding")};
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: map.get(vars.$yo-tab-btns, "padding");
+  background: var(--yo-tab-btns-bg);
+  border-radius: var(--yo-tab-btns-radius);
+}
+
+// 小尺寸：只覆盖字号 / 高度 / 内边距变量，normal 不加修饰（等同默认）
+.yo-tab-btns--mini{
+  --yo-tab-btns-font-size: #{map.get(vars.$yo-tab-btns, "sizes", "mini", "font-size")};
+  --yo-tab-btns-btn-height: #{map.get(vars.$yo-tab-btns, "sizes", "mini", "btn-height")};
+  --yo-tab-btns-btn-padding: #{map.get(vars.$yo-tab-btns, "sizes", "mini", "btn-padding")};
+}
+
+.yo-tab-btns--small{
+  --yo-tab-btns-font-size: #{map.get(vars.$yo-tab-btns, "sizes", "small", "font-size")};
+  --yo-tab-btns-btn-height: #{map.get(vars.$yo-tab-btns, "sizes", "small", "btn-height")};
+  --yo-tab-btns-btn-padding: #{map.get(vars.$yo-tab-btns, "sizes", "small", "btn-padding")};
+}
+
+// 滑动指示器：白底药丸随选中项平滑移动（位置由组件测量后写入内联样式）
+.yo-tab-btns-indicator{
+  position: absolute;
+  top: map.get(vars.$yo-tab-btns, "padding");
+  bottom: map.get(vars.$yo-tab-btns, "padding");
+  left: 0;
+  background: var(--yo-tab-btns-active-bg);
+  border-radius: map.get(vars.$yo-tab-btns, "btn-radius");
+  box-shadow: var(--yo-tab-btns-active-shadow);
+  transition:
+    transform map.get(vars.$yo-tab-btns, "duration") ease-out,
+    width map.get(vars.$yo-tab-btns, "duration") ease-out,
+    opacity map.get(vars.$yo-tab-btns, "duration") ease-out;
+}
+
+.yo-tab-btn{
+  position: relative;
+  height: var(--yo-tab-btns-btn-height);
+  padding: var(--yo-tab-btns-btn-padding);
+  border: none;
+  background: transparent;
+  color: #{map.get(vars.$yo-tab-btns, "inactive-font")};
+  font-size: var(--yo-tab-btns-font-size);
+  line-height: 1;
+  border-radius: map.get(vars.$yo-tab-btns, "btn-radius");
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color map.get(vars.$yo-tab-btns, "duration") ease-out;
+
+  &:focus{
+    outline: none;
+  }
+
+  &.__active{
+    color: #{map.get(vars.$yo-tab-btns, "active-font")};
+    font-weight: bold;
+  }
+}

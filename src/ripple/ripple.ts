@@ -1,4 +1,5 @@
-const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || "ontouchstart" in window;
+const isMobile = typeof window !== "undefined"
+    && (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator?.userAgent || "") || "ontouchstart" in window);
 
 export interface RippleOpts {
     deep?: boolean;
@@ -11,7 +12,6 @@ export interface RippleOpts {
 const baseSize = 12;
 const removeTime = 400;
 const removeEndTime = 400;
-const body = document.body;
 export const autoSizeByWidth = (el: HTMLElement, defaultSize = 30) => {
     return el.offsetWidth ? el.offsetWidth / 6 : defaultSize;
 };
@@ -99,6 +99,7 @@ export const handleRipple = (el: HTMLElement, opts: RippleOpts) => {
     } else {
         el.addEventListener("mousedown", e => {
             listenTouch(e);
+            const body = document.body;
             body.addEventListener("mouseup", function mouseUp() {
                 touchEnd();
                 body.removeEventListener("mouseup", mouseUp);

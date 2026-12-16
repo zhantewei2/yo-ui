@@ -4,3 +4,8 @@ dist
 *.log
 .DS_Store
 settings.*.json
+*.tgz
+
+prod-test/
+test/
+.playwright-mcp/

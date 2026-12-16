@@ -86,7 +86,7 @@ const state = reactive({
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }
@@ -99,7 +99,7 @@ const state = reactive({
 .label {
   width: 60px;
   font-size: 13px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
 }
 .img-grid {
   display: flex;
@@ -115,7 +115,7 @@ const state = reactive({
 }
 select {
   padding: 4px 8px;
-  border: 1px solid var(--color-after-border, rgb(230, 230, 230));
-  border-radius: var(--radius-base, 3px);
+  border: 1px solid var(--color-after-border);
+  border-radius: var(--radius-base);
 }
 </style>

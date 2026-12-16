@@ -9,21 +9,38 @@ const settle = async () => {
   await new Promise<void>((r) => setTimeout(r, 0))
   await nextTick()
 }
-const panel = () => document.querySelector('.yo-select-dropdown')
 const items = () => Array.from(document.querySelectorAll<HTMLElement>('.yo-option'))
 
 describe('yo-select', () => {
+  it('未展开时根据初始 modelValue 回显对应 label', async () => {
+    const w = mount(Select, {
+      props: { modelValue: '0', placeholder: '请选择' },
+      slots: {
+        default: () => [
+          h(Option, { value: '0', label: '选项零' }),
+          h(Option, { value: '1', label: '选项一' }),
+        ],
+      },
+    })
+    await settle()
+    expect(w.find('.yo-input-appear').text()).toContain('选项零')
+    expect(w.find('.yo-select-dropdown').isVisible()).toBe(false)
+    w.unmount()
+  })
+
   it('点击外部关闭', async () => {
     const w = mount(Select, {
       attachTo: document.body,
       slots: { default: () => [h(Option, { value: '1', label: 'A' })] },
     })
+    const dropdown = w.find('.yo-select-dropdown')
+    expect(dropdown.isVisible()).toBe(false)
     await w.find('.yo-input-appear').trigger('click')
     await settle()
-    expect(panel()).not.toBeNull()
+    expect(dropdown.isVisible()).toBe(true)
     document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await settle()
-    expect(panel()).toBeNull()
+    expect(dropdown.isVisible()).toBe(false)
     w.unmount()
   })
 
@@ -51,7 +68,7 @@ describe('yo-select', () => {
     items()[0].click()
     await settle()
     expect(w.find('.yo-input-appear').text()).toContain('选项一')
-    expect(panel()).toBeNull()
+    expect(w.find('.yo-select-dropdown').isVisible()).toBe(false)
     w.unmount()
   })
 

@@ -1,7 +1,3 @@
-// url() 以本文件为基准解析（sass @use 内的 url 不会被 vite 重写），指向源文件由 vite 管线托管
-@use '../../styles/icons/yui-icon' with (
-  $webFont_assets_prefix: '../../styles/icons/'
-);
 @use '../../styles/index';
 
 * {
@@ -12,10 +8,10 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-family, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif);
-  background: var(--color-bg2, rgb(245, 245, 245));
-  color: var(--color-font-base, #333);
-  font-size: var(--size-font, 16px);
+  font-family: var(--font-family);
+  background: var(--color-bg2);
+  color: var(--color-font-base);
+  font-size: var(--size-font);
 }
 
 #app {

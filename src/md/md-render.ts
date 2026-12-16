@@ -28,9 +28,9 @@ export const createImgVNode=(i:any)=>{
 //       }))
 // }
 
+// 把文本切成小段 span，流式输出时新到的段落可单独播放淡入动画
 export const sliceSpanVNode=(text:string):string|VNode=>{
 
-    text=text.trim();
     if(!text)return text;
     const fragmentChildren=[];
     const maxIndex=text.length-1;
@@ -55,8 +55,7 @@ export const htmlObjsToVNode=(list:any[],sliceSpan?:boolean):Array<string|VNode>
     return list.map((i:any)=>{
         if(!i || typeof i == "string") {
             const text=htmlSpecialCharDecode(i);
-            return text;
-            // return sliceSpan? sliceSpanVNode(text): text;
+            return sliceSpan ? sliceSpanVNode(text) : text;
         }
         if(i.tag == "img"){
             return createImgVNode(i);

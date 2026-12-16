@@ -1,15 +1,15 @@
 <template>
   <div class="yo-input-wrapper" >
     <div class="_label" v-if="props.label">{{props.label}}</div>
-    <div :class="['yo-input-appear',state.isFocus?'__focus':'',props.size?'__size-'+props.size:'']">
+    <div :class="['yo-input-appear',props.linearBorder?'__linear-border':'','__color-'+props.color,props.size?'__size-'+props.size:'']">
       <input
           :placeholder
           v-if="!props.asBtn"
           class="_input"
+          :type="props.type"
+          data-test="input-native"
           :value="props.modelValue"
           @input="update"
-          @blur="blur"
-          @focus="focus"
           :ref="getInput"
       />
       <span v-else class="_input">
@@ -25,7 +25,7 @@
         @mousedown.prevent
         @click="clearValue"
       >
-        <i class="yui-icon yui-icon-close"></i>
+        <yo-icon-close />
       </button>
       <span class="_input-suffix flex-center" v-if="state.useSuffix">
         <slot name="suffix"></slot>
@@ -37,12 +37,12 @@
 
 <script lang="ts" setup>
 import {defineEmits,watch,defineProps,useSlots,reactive,defineExpose,withDefaults} from "vue";
+import { YoIconClose } from "./yo-icon";
 
 let inputEl:HTMLInputElement;
 
 const state=reactive({
-  useSuffix: false,
-  isFocus: false
+  useSuffix: false
 })
 
 const props=withDefaults(defineProps<{
@@ -51,9 +51,15 @@ const props=withDefaults(defineProps<{
   asBtn?: false;
   placeholder?: string;
   clear?: boolean;
+  linearBorder?: boolean;
+  color?: "primary" | "secondary";
   size?: "mini"|"small"|"now"|"medium"|"strong"|"large";
+  type?: string;
 }>(),{
-  clear: false
+  clear: false,
+  linearBorder: false,
+  color: "primary",
+  type: "text"
 })
 
 const emits=defineEmits<{
@@ -62,8 +68,6 @@ const emits=defineEmits<{
 
 const slots=useSlots();
 
-const focus=()=>state.isFocus=true;
-const blur=()=>state.isFocus=false;
 watch(()=>slots.suffix,(suffixFn:any)=>{
   state.useSuffix=!!suffixFn;
 },{immediate:true})

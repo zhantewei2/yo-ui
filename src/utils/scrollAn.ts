@@ -1,4 +1,4 @@
-const isWechat = /micromessenger/i.test(navigator.userAgent);
+const isWechat = typeof navigator !== "undefined" && /micromessenger/i.test(navigator.userAgent);
 
 type ScrollController={
     end:()=>void, running: boolean, stop: boolean

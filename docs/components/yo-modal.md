@@ -23,6 +23,7 @@
 | `width` | `string` | - | 模态框宽度 |
 | `showClose` | `boolean` | `true` | 是否显示右上角关闭按钮 |
 | `closeOnClickModal` | `boolean` | `true` | 是否允许点击遮罩背景关闭 |
+| `closeOnEsc` | `boolean` | `true` | 是否允许 ESC 键关闭；受全局 overlay 栈调度，后打开的先关闭 |
 
 ## Events
 

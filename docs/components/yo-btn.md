@@ -11,7 +11,10 @@
 <yo-btn type="candy" size="large">大号糖果按钮</yo-btn>
 <yo-btn :block="true" type="pure">块级纯按钮</yo-btn>
 <yo-btn disabled>禁用</yo-btn>
-<yo-btn icon><i class="yui-icon yui-icon-car"></i></yo-btn>
+<yo-btn linear>渐变</yo-btn>
+<yo-btn linear dots>渐变圆点</yo-btn>
+<yo-btn linear disabled>渐变禁用</yo-btn>
+<yo-btn icon><yo-icon-car /></yo-btn>
 <yo-btn :loading="saving">提交</yo-btn>
 ```
 
@@ -27,6 +30,8 @@
 | `round` | `boolean` | `false` | 大圆角按钮（border-radius 取 `--radius-large`） |
 | `loading` | `boolean` | `false` | 加载状态：显示 spinner 并禁用按钮 |
 | `disabled` | `boolean` | `false` | 禁用状态 |
+| `linear` | `boolean` | `false` | 渐变按钮：`color` 不生效，改用 `--yo-btn-linear-*` 渐变（primary → secondary，45deg），禁用时回退为禁用灰 |
+| `dots` | `boolean` | `false` | 散状圆点纹理：需配合 `linear`，在渐变上叠加圆点网格（颜色/尺寸/间距走 `--yo-btn-linear-dot-*`） |
 
 ## Slots
 

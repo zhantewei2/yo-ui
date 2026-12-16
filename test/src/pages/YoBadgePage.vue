@@ -33,6 +33,6 @@
 <style scoped>
 .page { max-width: 720px; }
 .page-title { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
-.lead { color: var(--color-font-content, #666); font-size: 14px; margin: 0 0 24px; }
+.lead { color: var(--color-font-content); font-size: 14px; margin: 0 0 24px; }
 .variant-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
 </style>

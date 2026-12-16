@@ -86,12 +86,12 @@ const paramsSnack = () => {
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }
 .lead code {
-  background: var(--color-bg8, rgb(248, 248, 248));
+  background: var(--color-bg8);
   padding: 2px 6px;
   border-radius: 3px;
   font-family: monospace;
@@ -105,7 +105,7 @@ const paramsSnack = () => {
 .label {
   width: 110px;
   font-size: 13px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
 }
 .variant-row {
   display: flex;
@@ -114,8 +114,8 @@ const paramsSnack = () => {
 }
 input[type='number'] {
   padding: 4px 8px;
-  border: 1px solid var(--color-after-border, rgb(230, 230, 230));
-  border-radius: var(--radius-base, 3px);
+  border: 1px solid var(--color-after-border);
+  border-radius: var(--radius-base);
   width: 120px;
 }
 </style>

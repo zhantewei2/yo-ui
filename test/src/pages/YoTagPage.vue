@@ -44,7 +44,7 @@ const remove = (t: string) => {
 <style scoped>
 .page { max-width: 720px; }
 .page-title { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
-.lead { color: var(--color-font-content, #666); font-size: 14px; margin: 0 0 24px; }
+.lead { color: var(--color-font-content); font-size: 14px; margin: 0 0 24px; }
 .variant-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.output { font-size: 13px; color: var(--color-font-des, #889297); }
+.output { font-size: 13px; color: var(--color-font-des); }
 </style>

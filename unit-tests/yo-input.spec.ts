@@ -20,4 +20,26 @@ describe('yo-input', () => {
     expect(w.props('modelValue')).toBe('')
     w.unmount()
   })
+
+  it('默认 type 为 "text"', () => {
+    const w = mount(Input, { props: { modelValue: '' } })
+    expect(w.find('[data-test="input-native"]').attributes('type')).toBe('text')
+    w.unmount()
+  })
+
+  it('传入 type 后 DOM type 属性生效', () => {
+    const w = mount(Input, { props: { modelValue: '', type: 'number' } })
+    expect(w.find('[data-test="input-native"]').attributes('type')).toBe('number')
+    w.unmount()
+    const w2 = mount(Input, { props: { modelValue: '', type: 'password' } })
+    expect(w2.find('[data-test="input-native"]').attributes('type')).toBe('password')
+    w2.unmount()
+  })
+
+  it('asBtn 模式下不渲染原生 input', () => {
+    const w = mount(Input, { props: { modelValue: 'abc', asBtn: true, type: 'number' } })
+    expect(w.find('input').exists()).toBe(false)
+    expect(w.find('[data-test="input-native"]').exists()).toBe(false)
+    w.unmount()
+  })
 })

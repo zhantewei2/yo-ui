@@ -3,10 +3,10 @@
 @use "../_mixins" as util;
 @use "../_vars" as vars;
 
-// 大圆角：作用域内覆盖 --radius-base（取自 $yo-input），不影响 card 等全局圆角
+// 输入框圆角：胶囊形，用组件自己的变量，不覆盖全局 --radius-*
 .yo-input-wrapper,
 .yo-input{
-  --radius-base: #{map.get(vars.$yo-input, "radius-base")};
+  --yo-input-radius: #{map.get(vars.$yo-input, "radius")};
 }
 
 %base-input{
@@ -21,7 +21,7 @@
   }
 }
 %base-input-appear{
-  border-radius: var(--radius-base);
+  border-radius: var(--yo-input-radius);
   background: var(--color-bg);
   height: map.get(vars.$yo-input, "height");
   line-height: map.get(vars.$yo-input, "height");
@@ -45,17 +45,27 @@
   @include util.LinearBorder(){
     @include util.LinearSecondary();
     opacity: 0;
-    border-radius: var(--radius-base);
+    border-radius: var(--yo-input-radius);
   }
   @each $name, $size in vars.$yo-sizes {
     &.__size-#{$name}{
       font-size: $size;
     }
   }
-  &.__focus{
+  &.__linear-border{
     &::after{
       opacity:1;
     }
+  }
+  // focus：变为指定主题色的 outline；开流光时同时停掉流光
+  &:focus-within{
+    border-color: var(--color-primary);
+    &::after{
+      opacity: 0;
+    }
+  }
+  &.__color-secondary:focus-within{
+    border-color: var(--color-secondary);
   }
   ._input{
     background: transparent;
@@ -85,7 +95,7 @@
     font-size: .85em;
     line-height: 1;
     cursor: pointer;
-    border-radius: var(--radius-base);
+    border-radius: var(--yo-input-radius);
     transition: color .2s ease;
     &:hover{
       color: var(--color-font-base);

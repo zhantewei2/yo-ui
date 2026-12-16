@@ -1,0 +1,64 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.voyo-checkbox2 {
+  --yo-checkbox-radius: #{map.get(vars.$yo-checkbox, "radius")};
+  width: map.get(vars.$yo-checkbox, "width");
+  height: map.get(vars.$yo-checkbox, "height");
+  position: relative;
+  display: inline-flex;
+  contain: size layout;
+  background: var(--color-bg);
+  font-size: map.get(vars.$yo-checkbox, "font-size");
+  line-height: 1;
+  border-radius: var(--yo-checkbox-radius);
+  margin-right: map.get(vars.$yo-checkbox, "margin-right");
+
+  &:not([disabled]) {
+    cursor: pointer;
+  }
+}
+
+.voyo-checkbox2-frame {
+  overflow: hidden;
+  border: map.get(vars.$yo-checkbox, "border-width") solid var(--color-border-neut);
+  border-radius: var(--yo-checkbox-radius);
+  background: transparent;
+  transition: all map.get(vars.$yo-checkbox, "duration") ease-out;
+}
+
+.voyo-checkbox2.__active .voyo-checkbox2-frame {
+  background: var(--checkbox-color);
+  border-color: var(--checkbox-color);
+}
+
+@each $name in (primary, secondary, success, warn, error, gentle) {
+  .voyo-checkbox2.__color-#{$name} {
+    --checkbox-color: var(--color-#{$name});
+  }
+}
+
+@keyframes VoyoCheckBoxSelectedEnter {
+  from { transform: scale(.5) }
+  to { transform: scale(1) }
+}
+
+.voyo-checkbox2-selected {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-position: center;
+  background-size: 100%;
+  animation: VoyoCheckBoxSelectedEnter .3s ease-out;
+
+  .yo-icon {
+    color: var(--color-bg-white);
+    font-size: map.get(vars.$yo-checkbox, "icon-size");
+    line-height: 1;
+  }
+}
+
+.self-checkbox-container {
+  cursor: pointer;
+  user-select: none;
+}

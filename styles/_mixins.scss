@@ -25,6 +25,19 @@ $easeInBack: ease.$easeInBack;
   }
 }
 
+// 注册角度属性后 conic-gradient 的起始角才能被 keyframes 平滑驱动
+@property --yo-linear-border-angle{
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes LinearBorderSpin{
+  to{
+    --yo-linear-border-angle: 360deg;
+  }
+}
+
 .yo-transition-fast{
   transition: all .15s ease-out;
 }
@@ -36,8 +49,9 @@ $easeInBack: ease.$easeInBack;
   background-image: linear-gradient(45deg,var(--color-primary),var(--color-secondary), var(--color-primary),var(--color-primary2), var(--color-primary));
 }
 
+// conic 沿边框环绕分布，首尾 transparent：旋转时描边带缺口流动，形成环绕光束
 @mixin LinearSecondary(){
-  background-image: linear-gradient(45deg,var(--color-primary2), var(--color-secondary), var(--color-primary));
+  background-image: conic-gradient(from var(--yo-linear-border-angle), transparent, var(--color-primary2), var(--color-secondary), var(--color-primary), transparent);
 }
 
 @mixin LinearBg(){
@@ -136,7 +150,7 @@ $easeInBack: ease.$easeInBack;
 
 
 
-@mixin LinearBorder($padding: 2px){
+@mixin LinearBorder($padding: 1px){
   box-sizing: border-box;
   z-index:1;
   &::after{
@@ -151,8 +165,7 @@ $easeInBack: ease.$easeInBack;
     height: 100%;
     mask:  linear-gradient(black 0 0) exclude, linear-gradient(black 0 0) content-box;
     transition: all .2s ease-out;
-    background-size: 300%;
-    animation: LinearBgAn 2s ease-in-out infinite alternate;
+    animation: LinearBorderSpin 4s linear infinite;
     @content;
   }
 }

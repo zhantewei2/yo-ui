@@ -17,23 +17,23 @@
         <span class="_input-suffix flex-center">
           <span class="yo-select-clear-holder">
           <Transition name="yo-suffix">
-            <i v-if="!showClear" class="yo-select-clear-icon yui-icon yui-icon-arrow-down" aria-hidden="true"></i>
+            <yo-icon-arrow-down v-if="!showClear" class="yo-select-clear-icon" aria-hidden="true" />
           </Transition>
           <Transition name="yo-suffix">
-            <i
+            <yo-icon-close
               v-if="showClear"
-              class="yui-icon yui-icon-close yo-select-clear-icon yo-select-clear"
+              class="yo-select-clear-icon yo-select-clear"
               aria-label="clear"
               @mousedown.prevent
               @click.stop="clearValue"
-            ></i>
+            />
           </Transition>
           
           </span>
         </span>
       </div>
       <transition name="yo-select">
-        <div v-if="state.show" class="yo-select-dropdown" :class="{ [sizeCls]: !!sizeCls }" @click.stop>
+        <div v-show="state.show" class="yo-select-dropdown" :class="{ [sizeCls]: !!sizeCls }" @click.stop>
           <slot></slot>
         </div>
       </transition>
@@ -43,6 +43,7 @@
 
 <script lang="ts" setup>
 import { reactive, computed, provide, watch, onMounted, onUnmounted, ref } from 'vue'
+import { YoIconArrowDown, YoIconClose } from './yo-icon'
 import { YO_SELECT_KEY } from './selectContext'
 import type { SelectOptionReg } from './selectContext'
 

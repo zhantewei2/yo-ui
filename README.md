@@ -8,25 +8,66 @@ Vue 3 UI component library.
 npm install @voyo/yo-ui
 ```
 
+`marked` and `posthtml-parser` are **not bundled** into the library — they are only needed by `MdRender`. Install them yourself when you use it:
+
+```bash
+npm install marked posthtml-parser
+```
+
+> Both are already declared as `dependencies`, so a normal `npm install @voyo/yo-ui` pulls them in automatically. The explicit install above is only required in environments that skip automatic dependency installation (strict pnpm, mirrored registries, custom builds).
+
 ## Usage
+
+> Styles are shipped as **SCSS** — import the scss entry, not the css, so you can theme via Sass configuration (see [Theming](#theming)).
+>
+> Design language and usage guidelines (button combinations, icon buttons, theming philosophy): [docs/design.md](docs/design.md)
 
 ### Full Registration
 
 ```typescript
 import { createApp } from 'vue'
 import YoUI from '@voyo/yo-ui'
-import '@voyo/yo-ui/dist/style.css'
+import './styles/index.scss'
 
 const app = createApp(App)
 app.use(YoUI)
+```
+
+```scss
+// styles/index.scss
+@use '@voyo/yo-ui/style.scss';
 ```
 
 ### Tree-shaking (Individual Imports)
 
 ```typescript
 import { YoBtn, YoModal, snack } from '@voyo/yo-ui'
-import '@voyo/yo-ui/dist/style.css'
+import './styles/index.scss'
 ```
+
+### Theming
+
+All `--color-*` / `--radius-*` CSS variables are **generated from SCSS variables** (`styles/_theme-vars.scss`, all `!default`). Configure them at build time by loading the theme-vars module with your overrides **before** the style entry:
+
+```scss
+// styles/index.scss — config must come first
+@use '@voyo/yo-ui/theme-vars.scss' with (
+  $color-primary: #ff6a00,
+  $color-primary2: #ff2d55,
+  $radius-base: 8px
+);
+@use '@voyo/yo-ui/style.scss';
+```
+
+For quick runtime tweaks without a build, override the generated CSS variables directly:
+
+```css
+:root {
+  --color-primary: #ff6a00;
+}
+```
+
+The pre-compiled `@voyo/yo-ui/style.css` is also exported for setups without a Sass toolchain — theming then relies on runtime CSS variable overrides only.
 
 ### Components
 
@@ -35,6 +76,7 @@ import '@voyo/yo-ui/dist/style.css'
 | YoBtn | `<yo-btn>` | Button with ripple effect |
 | YoInput | `<yo-input>` | Input with label and suffix support |
 | YoCheckbox | `<yo-checkbox>` | Checkbox with ripple radio |
+| YoRippleRadio | `<yo-ripple-radio>` | Ripple radio wrapper |
 | YoSwitch | `<yo-switch>` | Switch toggle |
 | YoDropdown | `<yo-dropdown>` | Dropdown with positioning |
 | YoSelect | `<yo-select>` | Single-select picker |
@@ -45,13 +87,42 @@ import '@voyo/yo-ui/dist/style.css'
 | YoImg | `<yo-img>` | Lazy-loaded image with intersection observer |
 | YoConfirm | `<yo-confirm>` | Confirm dialog |
 | YoCard | `<yo-card>` | Card container |
+| YoCardHeader | `<yo-card-header>` | Card header section |
 | YoAvatar | `<yo-avatar>` | Avatar with fallback |
 | YoTag | `<yo-tag>` | Tag label |
 | YoBadge | `<yo-badge>` | Badge / dot |
 | YoDivider | `<yo-divider>` | Divider line |
 | YoLoading | `<yo-loading>` | Loading spinner |
 | YoEmpty | `<yo-empty>` | Empty / error state |
+| YoDrawer | `<yo-drawer>` | Slide-in panel for large forms |
 | MdRender | `<md-render>` | Markdown renderer |
+
+### Icons
+
+Each icon is a standalone component — import only what you use, the rest is tree-shaken away.
+
+```typescript
+import { YoIconClose, YoIconCheck } from '@voyo/yo-ui'
+
+app.component('yo-icon-close', YoIconClose)
+```
+
+```html
+<yo-icon-close />
+```
+
+```html
+<yo-icon-close size="large" />
+```
+
+Icon color follows `--yo-icon-color` (defaults to `currentColor`); size follows the `size` prop (mini/small/now/medium/strong/large) or the surrounding `font-size`:
+
+```css
+.my-toolbar {
+  --yo-icon-color: #ee0a24;
+  font-size: 20px;
+}
+```
 
 ### Directives
 
@@ -77,9 +148,16 @@ yoConfirm({
 })
 ```
 
+Every helper in `src/utils` is re-exported from a dedicated subpath as well:
+
+```typescript
+import { copyTextToClipboard, debounceTimeFactory } from '@voyo/yo-ui/utils'
+```
+
 ## Build
 
 ```bash
-npm run build    # Build JS + CSS
-npm run dev      # Watch mode
+npm run build     # Build JS + CSS
+npm run dev:lib   # Library watch mode
+npm run dev       # Demo app dev server (port 5180)
 ```

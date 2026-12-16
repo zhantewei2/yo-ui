@@ -51,6 +51,22 @@
     </yo-card>
 
     <yo-card>
+      <yo-card-header>ESC 键关闭（默认开启，可禁用）</yo-card-header>
+      <div class="yo-card-body">
+        <div class="variant-row">
+          <yo-btn @click="state.showEsc = true">默认 ESC 可关闭</yo-btn>
+          <yo-btn @click="state.showNoEsc = true">禁用 ESC 关闭</yo-btn>
+        </div>
+        <yo-modal v-model:visible="state.showEsc" title="ESC 关闭">
+          <p>按 ESC 键即可关闭。</p>
+        </yo-modal>
+        <yo-modal v-model:visible="state.showNoEsc" title="ESC 已禁用" :close-on-esc="false">
+          <p>close-on-esc=false：按 ESC 不会关闭，只能点 × 或遮罩。</p>
+        </yo-modal>
+      </div>
+    </yo-card>
+
+    <yo-card>
       <yo-card-header>width 切换</yo-card-header>
       <div class="yo-card-body">
         <div class="variant-row">
@@ -93,6 +109,8 @@ const state = reactive({
   showNoClose: false,
   showNoMask: false,
   showNone: false,
+  showEsc: false,
+  showNoEsc: false,
   width: '420px',
 })
 
@@ -112,7 +130,7 @@ const openWithWidth = (w: string) => {
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }

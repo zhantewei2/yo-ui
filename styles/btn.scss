@@ -2,13 +2,50 @@
 @use "./_vars" as vars;
 @use "./_mixins" as util;
 
+// 按钮圆角：胶囊形，用组件自己的变量，不覆盖全局 --radius-*
 .voyo-btn{
-  --radius-base: #{map.get(vars.$yo-btn, "radius-base")};
-  --radius-large: #{map.get(vars.$yo-btn, "radius-large")};
+  --yo-btn-radius: #{map.get(vars.$yo-btn, "radius")};
+  --yo-btn-radius-large: #{map.get(vars.$yo-btn, "radius-large")};
+  border-radius: var(--yo-btn-radius);
 }
 
-.voyo-btn.__round{
-  border-radius: var(--radius-large);
+// 渐变按钮：linear 时替换 __color；disabled 撤掉渐变与核心遮罩，用禁用色
+.voyo-btn.__linear{
+  --yo-btn-linear-deg: #{map.get(vars.$yo-btn, "linear", "deg")};
+  --yo-btn-linear-from: #{map.get(vars.$yo-btn, "linear", "from")};
+  --yo-btn-linear-to: #{map.get(vars.$yo-btn, "linear", "to")};
+  --yo-btn-linear-font: #{map.get(vars.$yo-btn, "linear", "font")};
+  --yo-btn-linear-dot: #{map.get(vars.$yo-btn, "linear", "dot")};
+  --yo-btn-linear-dot-size: #{map.get(vars.$yo-btn, "linear", "dot-size")};
+  --yo-btn-linear-dot-gap: #{map.get(vars.$yo-btn, "linear", "dot-gap")};
+  background-image: linear-gradient(var(--yo-btn-linear-deg), var(--yo-btn-linear-from), var(--yo-btn-linear-to));
+  color: var(--yo-btn-linear-font);
+
+  &[disabled]:not([disabled="0"]){
+    background-image: none;
+    background-color: var(--color-disabled-light);
+    &::after{
+      content: none;
+    }
+  }
+}
+// 散状圆点：dots 开关，叠在渐变上的圆点网格
+.voyo-btn.__linear.__dots{
+  &::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--yo-btn-linear-dot) var(--yo-btn-linear-dot-size), transparent 0);
+    background-size: var(--yo-btn-linear-dot-gap) var(--yo-btn-linear-dot-gap);
+  }
+}
+
+.voyo-btn.__round,
+.voyo-btn-round{
+  border-radius: var(--yo-btn-radius-large);
 }
 
 .circle_btn_pure{

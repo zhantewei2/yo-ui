@@ -20,6 +20,10 @@ import Divider from './new/divider.vue'
 import Loading from './new/loading.vue'
 import Empty from './new/empty.vue'
 import Avatar from './new/avatar.vue'
+import Drawer from './new/drawer.vue'
+import TabBtns from './new/tabBtns.vue'
+import TabBtn from './new/tabBtn.vue'
+import MdRender from '../md/md-render.vue'
 import { RippleDirective } from '../directives/ripple.directive.js'
 import { TooltipDirective } from '../directives/tooltip.directive.js'
 import { ThrottleClickDirective } from '../directives/throttleClick.directive.js'
@@ -49,4 +53,8 @@ export const useComponents = (app: App) => {
   app.component('yo-loading', Loading)
   app.component('yo-empty', Empty)
   app.component('yo-avatar', Avatar)
+  app.component('yo-drawer', Drawer)
+  app.component('yo-tab-btns', TabBtns)
+  app.component('yo-tab-btn', TabBtn)
+  app.component('md-render', MdRender)
 }

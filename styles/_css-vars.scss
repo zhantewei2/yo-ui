@@ -118,6 +118,8 @@
   --load-cover-bg:transparent;
   --line-height: 1.5;
   --voyo-tab-bar-item-mini-w: 80px;
+  // 图标颜色：默认跟随文字色，使用方可覆盖
+  --yo-icon-color: currentColor;
 }
 
 

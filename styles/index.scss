@@ -28,5 +28,10 @@
 @use "component/loading";
 @use "component/empty";
 @use "component/avatar";
+@use "component/icon";
+@use "component/drawer";
+@use "component/checkbox";
+@use "component/tabBtns";
 
-@use "icons/yui-icon";
+@use "md/md-normal";
+@use "md/md-span";

@@ -1,6 +1,6 @@
 import { compileString } from 'sass-embedded'
-import { readFileSync, writeFileSync, copyFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
-import { resolve, dirname, extname } from 'node:path'
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -25,22 +25,16 @@ try {
   })
 
   mkdirSync(distDir, { recursive: true })
-  writeFileSync(resolve(distDir, 'style.css'), result.css)
-  writeFileSync(resolve(distDir, 'yo-ui.css'), result.css)
-  copyFileSync(entryPath, resolve(distDir, 'style.scss'))
 
-  // Mirror webfont assets so url(./yui-icon.woff2) resolves from dist/
-  const iconDir = resolve(stylesDir, 'icons')
-  if (existsSync(iconDir)) {
-    for (const f of readdirSync(iconDir)) {
-      if (['.woff', '.woff2'].includes(extname(f))) {
-        copyFileSync(resolve(iconDir, f), resolve(distDir, f))
-      }
-    }
-  }
+  // vite 把 SFC 里的 <style> 抽到了 components.css，这里与 scss 产物合并（覆盖会让组件样式丢失）
+  // components.css 保留不删：单独重跑本脚本时还能合并出完整样式
+  const sfcCssPath = resolve(distDir, 'components.css')
+  const sfcCss = existsSync(sfcCssPath) ? readFileSync(sfcCssPath, 'utf-8') : ''
+  const css = sfcCss ? `${result.css}\n${sfcCss}` : result.css
+  writeFileSync(resolve(distDir, 'style.css'), css)
+  writeFileSync(resolve(distDir, 'yo-ui.css'), css)
 
   console.log('✓ styles compiled to dist/style.css & dist/yo-ui.css')
-  console.log('✓ styles source copied to dist/style.scss')
   console.log(`  size: ${(result.css.length / 1024).toFixed(2)} kB`)
 } catch (e) {
   console.error('✗ styles build failed:', e.message)

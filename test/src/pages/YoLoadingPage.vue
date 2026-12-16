@@ -55,8 +55,8 @@ const save = () => {
 <style scoped>
 .page { max-width: 720px; }
 .page-title { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
-.lead { color: var(--color-font-content, #666); font-size: 14px; margin: 0 0 24px; }
+.lead { color: var(--color-font-content); font-size: 14px; margin: 0 0 24px; }
 .row { display: flex; align-items: center; gap: 12px; }
 .block-demo { margin-top: 16px; border: 1px solid var(--color-after-border); border-radius: var(--radius-base); }
-.output { font-size: 13px; color: var(--color-font-des, #889297); }
+.output { font-size: 13px; color: var(--color-font-des); }
 </style>

@@ -22,6 +22,11 @@ export { default as YoDivider } from './components/new/divider.vue'
 export { default as YoLoading } from './components/new/loading.vue'
 export { default as YoEmpty } from './components/new/empty.vue'
 export { default as YoAvatar } from './components/new/avatar.vue'
+export { default as YoDrawer } from './components/new/drawer.vue'
+export { default as YoTabBtns } from './components/new/tabBtns.vue'
+export type { YoTabBtnsSize } from './components/new/tabBtns.vue'
+export { default as YoTabBtn } from './components/new/tabBtn.vue'
+export * from './components/yo-icon'
 
 export { yoGlobal } from './global'
 
@@ -29,8 +34,7 @@ export { RippleDirective as vRipple } from './directives/ripple.directive'
 export { TooltipDirective as vTooltip } from './directives/tooltip.directive'
 export { ThrottleClickDirective as vThrottleClick } from './directives/throttleClick.directive'
 
-export { snack, toast, yoConfirm, toastSuccess } from './utils'
-export type { SnackParams, SnackType, ConfirmParams, ColorType } from './utils'
+export * from './utils'
 
 export { default as MdRender } from './md/md-render.vue'
 

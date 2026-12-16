@@ -1,0 +1,162 @@
+@use "sass:map";
+@use "@voyo/new-core-style/lib/components-dep" as dep;
+@use "../_vars" as vars;
+@use "../_mixins" as util;
+@use "../_easing" as *;
+
+.yo-drawer-mask {
+  z-index: map.get(vars.$yo-indexes, "drawer");
+  @include dep.Full();
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  padding: map.get(vars.$yo-drawer, "mask-padding");
+  background: map.get(vars.$yo-drawer, "mask-bg");
+  backdrop-filter: blur(map.get(vars.$yo-drawer, "mask-blur"));
+}
+
+.yo-drawer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: map.get(vars.$yo-drawer, "panel-bg");
+  border-radius: map.get(vars.$yo-drawer, "radius");
+  @include util.PlateShadow(var(--shadow-color-tabbar));
+  transition: transform map.get(vars.$yo-drawer, "duration") $easeOut;
+
+  &.__placement-right {
+    margin-left: auto;
+    height: 100%;
+    width: map.get(vars.$yo-drawer, "size-right");
+  }
+
+  &.__placement-left {
+    margin-right: auto;
+    height: 100%;
+    width: map.get(vars.$yo-drawer, "size-left");
+  }
+
+  &.__placement-top {
+    align-self: flex-start;
+    width: 100%;
+    height: map.get(vars.$yo-drawer, "size-top");
+  }
+
+  &.__placement-bottom {
+    align-self: flex-end;
+    width: 100%;
+    height: map.get(vars.$yo-drawer, "size-bottom");
+  }
+}
+
+.yo-drawer-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: map.get(vars.$yo-drawer, "header-gap");
+  padding: map.get(vars.$yo-drawer, "header-padding-y") map.get(vars.$yo-drawer, "padding");
+  border-bottom: 1px solid var(--color-after-border);
+}
+
+.yo-drawer-title {
+  font-size: map.get(vars.$yo-drawer, "title-size");
+  font-weight: bold;
+  color: var(--color-font-title);
+}
+
+.yo-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: map.get(vars.$yo-drawer, "padding");
+}
+
+.yo-drawer-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: map.get(vars.$yo-drawer, "footer-gap");
+  padding: map.get(vars.$yo-drawer, "footer-padding");
+  border-top: 1px solid var(--color-after-border);
+}
+
+.yo-drawer-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: map.get(vars.$yo-drawer, "close-size");
+  height: map.get(vars.$yo-drawer, "close-size");
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-base);
+  background: transparent;
+  color: var(--color-font-base);
+  font-size: var(--size-small);
+  line-height: 1;
+  cursor: pointer;
+  transition: color map.get(vars.$yo-drawer, "duration") ease;
+
+  &:hover {
+    color: var(--color-font-title);
+  }
+
+  &:active {
+    opacity: .7;
+  }
+}
+
+.yo-drawer-enter-active,
+.yo-drawer-leave-active {
+  transition: opacity map.get(vars.$yo-drawer, "duration") $easeOut;
+}
+
+// 滑出距离需额外覆盖遮罩内边距，否则面板边缘会残留一条
+$slide-distance: calc(#{map.get(vars.$yo-drawer, "slide-offset")} + #{map.get(vars.$yo-drawer, "mask-padding")});
+
+.yo-drawer-enter-from {
+  opacity: 0;
+
+  .yo-drawer {
+    &.__placement-right {
+      transform: translateX(#{$slide-distance});
+    }
+
+    &.__placement-left {
+      transform: translateX(calc(-1 * #{$slide-distance}));
+    }
+
+    &.__placement-top {
+      transform: translateY(calc(-1 * #{$slide-distance}));
+    }
+
+    &.__placement-bottom {
+      transform: translateY(#{$slide-distance});
+    }
+  }
+}
+
+.yo-drawer-leave-to {
+  opacity: 0;
+
+  .yo-drawer {
+    &.__placement-right {
+      transform: translateX(#{$slide-distance});
+    }
+
+    &.__placement-left {
+      transform: translateX(calc(-1 * #{$slide-distance}));
+    }
+
+    &.__placement-top {
+      transform: translateY(calc(-1 * #{$slide-distance}));
+    }
+
+    &.__placement-bottom {
+      transform: translateY(#{$slide-distance});
+    }
+  }
+}

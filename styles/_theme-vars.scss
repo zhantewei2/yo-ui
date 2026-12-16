@@ -1,11 +1,11 @@
-$color-primary: #2C698D !default;
+$color-primary: #58cfe1 !default;
 $color-primary-font: white !default;
-$color-primary2: #35aadc !default;
+$color-primary2: #d53dc6 !default;
 $color-primary-gentle-hover: rgba($color-primary,.09) !default;
 
 $mobile-pg-max-w: 420px;
 $color-primary-opacity: rgba($color-primary,.05) !default;
-$color-secondary: #cf0843 !default;
+$color-secondary: #04d960 !default;
 $color-error: #ee0a24 !default;
 $yo-brand: zhipu;
 $indexes: (
@@ -30,17 +30,26 @@ $radius-medium: 15px;
 $radius-large: 24px;
 $radius-rounded-style: false;
 
-// 组件级圆角配置：在 .voyo-btn 作用域内覆盖 --radius-*，不影响 card 等全局圆角
+// 组件级圆角配置：组件用各自的 --yo-xxx-radius 变量，不覆盖全局 --radius-*
 // dark：按钮默认配色（中性黑），经 voyo.scss 注入核心库 5 张配色 map
 $yo-btn: (
-  radius-base: 999px,
+  radius: 999px,
   radius-large: 999px,
+  linear: (
+    deg: -45deg,
+    from: var(--color-primary),
+    to: var(--color-primary2),
+    font: var(--color-primary-font),
+    dot: rgba(#fff, .3),
+    dot-size: 1px,
+    dot-gap: 8px,
+  ),
   dark: (
     bg: #111,
     font: #fff,
     border: #111,
     light: #3d3d3d,
-    gentle: rgba(#000, .08),
+    gentle: rgba(#000, .04),
   ),
 ) !default;
 
@@ -49,7 +58,6 @@ $yo-card: (
   radius: var(--radius-large),
   padding: 1.5rem,
   header-padding-y: 1rem,
-  header-border-inset: 10px,
   gap: 1rem,
 ) !default;
 
@@ -66,7 +74,18 @@ $yo-sizes: (
 $yo-input: (
   height: 2.7em,
   font-size: var(--size-font-content),
-  radius-base: 999px,
+  radius: 999px,
+) !default;
+
+$yo-checkbox: (
+  width: 1.3em,
+  height: 1.3em,
+  radius: 2px,
+  border-width: 1px,
+  font-size: var(--size-small),
+  margin-right: calc(var(--space-base) * 2),
+  duration: .15s,
+  icon-size: 75%,
 ) !default;
 
 $yo-select: (
@@ -129,9 +148,63 @@ $yo-avatar: (
   radius: 999px,
 ) !default;
 
+$yo-icon: (
+  size: 1em,
+  vertical-align: -0.125em,
+) !default;
+
+$yo-tab-btns: (
+  radius: 999px,
+  bg: var(--color-bg2),
+  padding: 4px,
+  font-size: var(--size-font),
+  btn-height: 2.2em,
+  btn-padding: 0 1.2em,
+  btn-radius: 999px,
+  inactive-font: var(--color-font-des),
+  active-bg: var(--color-bg-white),
+  active-font: var(--color-font-title),
+  active-shadow: 0 2px 8px -2px var(--shadow-color),
+  duration: .2s,
+  sizes: (
+    mini: (
+      font-size: var(--size-mini),
+      btn-height: 2em,
+      btn-padding: 0 1em,
+    ),
+    small: (
+      font-size: var(--size-small),
+      btn-height: 2.1em,
+      btn-padding: 0 1.1em,
+    ),
+  ),
+) !default;
+
+$yo-drawer: (
+  size-right: 30rem,
+  size-left: 30rem,
+  size-top: 30%,
+  size-bottom: 30%,
+  slide-offset: 100%,
+  mask-bg: rgba(0, 0, 0, .1),
+  mask-blur: 5px,
+  mask-padding: 10px,
+  panel-bg: var(--color-bg),
+  radius: var(--radius-large),
+  padding: 1rem,
+  header-padding-y: .75rem,
+  header-gap: .5rem,
+  title-size: var(--size-font-title),
+  footer-padding: .75rem 1rem,
+  footer-gap: .5rem,
+  close-size: 1.75rem,
+  duration: .25s,
+) !default;
+
 $yo-indexes: (
         actionSheet: 2001,
-        modal: 100,
+        drawer: 101,
+        modal: 150,
         dropdown: 200,
         dropdownBg: 199,
         hideInput: 7,

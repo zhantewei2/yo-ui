@@ -1,0 +1,18 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-icon {
+  display: inline-block;
+  width: map.get(vars.$yo-icon, "size");
+  height: map.get(vars.$yo-icon, "size");
+  vertical-align: map.get(vars.$yo-icon, "vertical-align");
+  fill: var(--yo-icon-color);
+  flex-shrink: 0;
+
+  // 尺寸套系与 btn / input / avatar 对齐
+  @each $name, $size in vars.$yo-sizes {
+    &.__size-#{$name} {
+      font-size: $size;
+    }
+  }
+}

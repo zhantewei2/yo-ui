@@ -29,7 +29,8 @@ export default {
       const md= replaceBreakImgText(props.md);
       const htmlObj= parser(marked.parse(md) as string)
 
-      // markTheLastBlockEl(htmlObj);
+      // 流式输出时标记最后一个块级元素，用于播放末块淡入动画
+      if(props.chatting) markTheLastBlockEl(htmlObj);
       let vNodes=htmlObjsToVNode(htmlObj,preChatting||props.chatting);
 
       return h("div",{

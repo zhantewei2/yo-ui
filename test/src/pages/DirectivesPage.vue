@@ -127,7 +127,7 @@ const onNormalTap = () => {
   margin: 0 0 8px;
 }
 .lead {
-  color: var(--color-font-content, #666);
+  color: var(--color-font-content);
   font-size: 14px;
   margin: 0 0 24px;
 }
@@ -145,43 +145,43 @@ const onNormalTap = () => {
 }
 .label {
   font-size: 13px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
   width: 50px;
 }
 .ms {
   font-size: 13px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
 }
 .hint {
   margin: 12px 0 0;
   font-size: 12px;
-  color: var(--color-font-des, #889297);
+  color: var(--color-font-des);
 }
 .hint code {
-  background: var(--color-bg8, rgb(248, 248, 248));
+  background: var(--color-bg8);
   padding: 1px 6px;
   border-radius: 3px;
   font-family: monospace;
 }
 .counter {
   font-size: 13px;
-  color: var(--color-primary, #2c698d);
+  color: var(--color-primary);
 }
 button.ripple-btn,
 button.tip-btn,
 button.throttle-btn {
   padding: 8px 16px;
-  border: 1px solid var(--color-after-border, rgb(200, 200, 200));
+  border: 1px solid var(--color-after-border);
   background: white;
-  border-radius: var(--radius-base, 3px);
+  border-radius: var(--radius-base);
   cursor: pointer;
   font-size: 14px;
   position: relative;
   overflow: hidden;
 }
 button.ripple-deep {
-  background: var(--color-primary, #2c698d);
+  background: var(--color-primary);
   color: white;
-  border-color: var(--color-primary, #2c698d);
+  border-color: var(--color-primary);
 }
 </style>

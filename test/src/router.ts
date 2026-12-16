@@ -4,6 +4,7 @@ import type { RouteRecordRaw } from 'vue-router'
 const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: () => import('./pages/Home.vue') },
   { path: '/yo-btn', name: 'yo-btn', component: () => import('./pages/YoBtnPage.vue') },
+  { path: '/yo-card', name: 'yo-card', component: () => import('./pages/YoCardPage.vue') },
   { path: '/yo-input', name: 'yo-input', component: () => import('./pages/YoInputPage.vue') },
   { path: '/yo-checkbox', name: 'yo-checkbox', component: () => import('./pages/YoCheckboxPage.vue') },
   { path: '/yo-dropdown', name: 'yo-dropdown', component: () => import('./pages/YoDropdownPage.vue') },
@@ -20,6 +21,10 @@ const routes: RouteRecordRaw[] = [
   { path: '/yo-loading', name: 'yo-loading', component: () => import('./pages/YoLoadingPage.vue') },
   { path: '/yo-empty', name: 'yo-empty', component: () => import('./pages/YoEmptyPage.vue') },
   { path: '/yo-avatar', name: 'yo-avatar', component: () => import('./pages/YoAvatarPage.vue') },
+  { path: '/yo-md-render', name: 'yo-md-render', component: () => import('./pages/YoMdRenderPage.vue') },
+  { path: '/yo-drawer', name: 'yo-drawer', component: () => import('./pages/YoDrawerPage.vue') },
+  { path: '/yo-icon', name: 'yo-icon', component: () => import('./pages/YoIconPage.vue') },
+  { path: '/yo-tab-btns', name: 'yo-tab-btns', component: () => import('./pages/YoTabBtnsPage.vue') },
   { path: '/directives', name: 'directives', component: () => import('./pages/DirectivesPage.vue') },
 ]
 

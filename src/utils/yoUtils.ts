@@ -9,13 +9,13 @@ function copyFallback(text: string) {
     document.body.removeChild(textarea);
 }
 
+let _isMobile=null;
+
 export const IsMobile=()=> {
-  return "ontouchstart" in window ||
-  window.matchMedia("(pointer: coarse)").matches;
+  if(_isMobile!==null) return _isMobile;
+  return _isMobile = "ontouchstart" in window ||
+  window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false;
 }
-
-export const isMobile=IsMobile();
-
 
 export const copyTextToClipboard=async(text:string)=>{
   if(navigator.clipboard){

@@ -1,8 +1,7 @@
 ---
 name: yo-ui-tester
 description: Run the yo-ui component library smoke test in `test/`. Boots the parent library build, installs/serves the test app on http://localhost:5180, navigates each component page using playwright MCP, and reports console errors plus missing renders. Use this agent whenever yo-ui source/styles/components change, before publishing a release, or when the user asks to "test yo-ui", "run the demo", or "verify the build".
-tools: All
-model: sonnet
+model: inherit
 ---
 
 # yo-ui Tester
@@ -66,11 +65,23 @@ Routes and expected markers:
 | `/#/yo-input` | `yo-input` with v-model binding |
 | `/#/yo-checkbox` | `.voyo-checkbox-selected` on click |
 | `/#/yo-dropdown` | `.yo-dropdown-container __bottom` mounts to body on click |
+| `/#/yo-select` | `.yo-select` with options, clear icon toggles |
 | `/#/yo-modal` | `.yo-modal-bg yo-modal-enter-active` when opened |
 | `/#/yo-toast` | `.voyo-toast-enter-active` after `toast(...)` |
 | `/#/yo-snack` | `.voyo-snackbar-bg` after `snack(...)` |
 | `/#/yo-img` | image src loads (picsum) |
 | `/#/yo-confirm` | confirm dialog title renders |
+| `/#/yo-switch` | switch toggles on click |
+| `/#/yo-tag` | `.yo-tag`, closable tag emits close |
+| `/#/yo-badge` | `.yo-badge` renders |
+| `/#/yo-divider` | `.yo-divider` renders |
+| `/#/yo-loading` | `.yo-loading` renders |
+| `/#/yo-empty` | `.yo-empty` renders |
+| `/#/yo-avatar` | `.yo-avatar` renders |
+| `/#/yo-md-render` | `.yo-md-render` renders markdown |
+| `/#/yo-drawer` | `.yo-drawer-mask` + `.yo-drawer.__placement-*` on open |
+| `/#/yo-icon` | `.yo-icon` svg icons render |
+| `/#/directives` | directive demo renders |
 
 ## Step 5 — Report
 

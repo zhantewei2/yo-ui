@@ -1,5 +1,17 @@
 import { Subject } from './subject'
 
+// 汇总各工具模块，作为 @voyo/yo-ui/utils 的统一出口
+export * from './AnimateUtils'
+export * from './htmlChar'
+export * from './imgUtils'
+export * from './overlayStack'
+export * from './posUtils'
+export * from './queue'
+export * from './render'
+export * from './scrollAn'
+export * from './subject'
+export * from './yoUtils'
+
 export type ColorType = 'primary' | 'secondary' | 'warn' | 'error' | 'success' | 'gentle'
 export type SnackType = 'warn' | 'info' | 'error'
 export type SnackParams = {

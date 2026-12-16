@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'node:path'
+import { yoIconRawPlugin } from './scripts/vite-plugin-yo-icon.mjs'
 
 const libraryConfig = defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), yoIconRawPlugin],
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
@@ -12,11 +13,13 @@ const libraryConfig = defineConfig({
       fileName: (format) => format === 'umd' ? `yo-ui.umd.cjs` : `yo-ui.es.js`,
     },
     rollupOptions: {
-      external: ['vue'],
+      // vue 与 md 渲染链路的运行时依赖由使用方安装，避免打进库产物
+      external: ['vue', 'marked', 'posthtml-parser'],
       output: {
-        globals: { vue: 'Vue' },
+        globals: { vue: 'Vue', marked: 'marked', 'posthtml-parser': 'posthtmlParser' },
+        // SFC 里的 <style> 抽出的 css 单独命名，build-styles.mjs 会把它并进 style.css
         assetFileNames: (info) =>
-          info.name === 'style.css' ? 'style.css' : info.name as string,
+          info.name?.endsWith('.css') ? 'components.css' : info.name as string,
       },
     },
     cssCodeSplit: false,
@@ -36,7 +39,7 @@ const libraryConfig = defineConfig({
 const testConfig = defineConfig({
   root: 'test',
   base: './',
-  plugins: [vue()],
+  plugins: [vue(), yoIconRawPlugin],
   css: {
     preprocessorOptions: {
       scss: {
@@ -54,6 +57,10 @@ const testConfig = defineConfig({
     open: false,
     fs: {
       allow: [resolve(__dirname)],
+    },
+    watch: {
+      // playwright MCP 的截图/快照写入项目目录会触发 full-reload
+      ignored: ['**/.playwright-mcp/**'],
     },
   },
   preview: {

@@ -3,7 +3,7 @@
     <slot></slot>
     <teleport to="body">
       <transition name="yo-an-fade">
-      <div class="yo-back-bg fixFull" v-if="state.isMobile&&state.show"></div>
+      <div class="yo-back-bg fixFull" v-if="IsMobile()&&state.show"></div>
       </transition>
     </teleport>
     <teleport to="body">
@@ -56,7 +56,6 @@ const state=reactive({
   bottom: undefined,
   show: false,
   transformOrigin: "",
-  isMobile: false,
 })
 
 let btnEl:HTMLElement;
@@ -68,8 +67,7 @@ const mountedSpan=(el:any)=>{
 const mountedContainer=(el:any)=>{
   if(!el||!readyContainerMounted)return;
   readyContainerMounted=false;
-  state.isMobile=IsMobile();
-  const rect=decideRect(btnEl,el,props.position,props.assignPos,state.isMobile? -20: 4);
+  const rect=decideRect(btnEl,el,props.position,props.assignPos,IsMobile()? -20: 4);
   Object.entries(rect).forEach(([key,value]) => {
     if(value!=null){
       (state as any)[key]= value + "px";
