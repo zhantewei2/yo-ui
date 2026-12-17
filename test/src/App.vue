@@ -37,6 +37,10 @@
           <i class="fa-solid fa-list"></i>
           <span>YoSelect</span>
         </RouterLink>
+        <RouterLink to="/yo-table" class="nav-item" active-class="active">
+          <i class="fa-solid fa-table"></i>
+          <span>YoTable</span>
+        </RouterLink>
         <RouterLink to="/yo-modal" class="nav-item" active-class="active">
           <i class="fa-regular fa-window-maximize"></i>
           <span>YoModal</span>

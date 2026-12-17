@@ -1,0 +1,77 @@
+@use "sass:map";
+@use "../_vars" as vars;
+
+.yo-table{
+  overflow-x: auto;
+  border: 1px solid var(--color-after-border);
+  border-radius: var(--radius-base);
+  background: var(--color-bg);
+  color: var(--color-font-content);
+  font-size: var(--size-small);
+
+  .yo-table__table{
+    width: max-content;
+    min-width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+  }
+
+  .yo-table-column,
+  .yo-table-cell{
+    box-sizing: border-box;
+    padding: map.get(vars.$yo-table, "cell-padding");
+    border-bottom: 1px solid var(--color-after-border);
+    background: var(--color-bg);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .yo-table-column{
+    background: var(--color-bg2);
+    color: var(--color-font-title);
+    font-weight: map.get(vars.$yo-table, "header-font-weight");
+  }
+
+  .yo-table-row:last-child .yo-table-cell{
+    border-bottom: none;
+  }
+
+  .yo-table-row:hover .yo-table-cell{
+    background: linear-gradient(var(--color-bg-hover), var(--color-bg-hover)) var(--color-bg);
+  }
+
+  .__fixed-left,
+  .__fixed-right{
+    position: sticky;
+    z-index: map.get(vars.$yo-table, "fixed-z-index");
+  }
+
+  .__fixed-left{ left: 0; }
+  .__fixed-right{ right: 0; }
+
+  .yo-table-column.__fixed-left,
+  .yo-table-column.__fixed-right{
+    z-index: map.get(vars.$yo-table, "fixed-header-z-index");
+  }
+
+  &.__scroll-left .__fixed-left::after,
+  &.__scroll-right .__fixed-right::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: map.get(vars.$yo-table, "fixed-shadow-width");
+    opacity: map.get(vars.$yo-table, "fixed-shadow-opacity");
+    pointer-events: none;
+  }
+
+  &.__scroll-left .__fixed-left::after{
+    left: 100%;
+    background: linear-gradient(to right, var(--shadow-color-tabbar), transparent);
+  }
+
+  &.__scroll-right .__fixed-right::after{
+    right: 100%;
+    background: linear-gradient(to right, transparent, var(--shadow-color-tabbar));
+  }
+}

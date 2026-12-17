@@ -21,6 +21,7 @@
 - [YoDropdown 下拉菜单](./components/yo-dropdown.md)
 - [YoSelect 选择器](./components/yo-select.md)
 - [YoOption 选项](./components/yo-option.md)
+- [YoTable 表格](./components/yo-table.md)
 - [YoSwitch 开关](./components/yo-switch.md)
 - [YoImg 图片](./components/yo-img.md)
 - [YoToast 轻提示](./components/yo-toast.md)
@@ -56,7 +57,7 @@
 - **表单组件**: YoInput (输入框), YoCheckbox (复选框), YoSwitch (开关), YoSelect (选择器), YoOption (选项)
 - **弹层组件**: YoModal (模态框), YoDrawer (抽屉), YoDropdown (下拉菜单)
 - **反馈组件**: YoToast (轻提示), YoSnack (通知条), YoConfirm (确认框), YoLoading (加载), YoEmpty (空状态)
-- **展示组件**: YoAvatar (头像), YoTag (标签), YoBadge (角标)
+- **展示组件**: YoAvatar (头像), YoTag (标签), YoBadge (角标), YoTable (表格)
 
 ### 2. 指令
 提供常用的交互增强指令。

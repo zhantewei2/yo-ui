@@ -98,6 +98,15 @@ $yo-option: (
   selected-weight: 600,
 ) !default;
 
+$yo-table: (
+  cell-padding: .8em 1em,
+  header-font-weight: 600,
+  fixed-z-index: 2,
+  fixed-header-z-index: 3,
+  fixed-shadow-width: 8px,
+  fixed-shadow-opacity: .4,
+) !default;
+
 // ---- 第一梯队新组件（src/components/new）----
 
 $yo-switch: (

@@ -33,6 +33,7 @@ const components = [
   { path: '/yo-checkbox', name: 'YoCheckbox', icon: 'fa-solid fa-check-square', desc: '复选框' },
   { path: '/yo-dropdown', name: 'YoDropdown', icon: 'fa-solid fa-caret-down', desc: '下拉菜单' },
   { path: '/yo-select', name: 'YoSelect', icon: 'fa-solid fa-list', desc: '下拉选择器（替代原生 select）' },
+  { path: '/yo-table', name: 'YoTable', icon: 'fa-solid fa-table', desc: '数据表格，支持左右固定列' },
   { path: '/yo-modal', name: 'YoModal', icon: 'fa-regular fa-window-maximize', desc: '模态框' },
   { path: '/yo-toast', name: 'YoToast', icon: 'fa-solid fa-comment-dots', desc: '轻提示（命令式）' },
   { path: '/yo-snack', name: 'YoSnack', icon: 'fa-solid fa-bell', desc: '顶部 snackbar（命令式）' },

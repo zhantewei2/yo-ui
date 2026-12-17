@@ -10,6 +10,9 @@ import CheckBox from './checkbox.vue'
 import Dropdown from './dropdown.vue'
 import Select from './select.vue'
 import Option from './option.vue'
+import Table from './tables/table.vue'
+import TableColumn from './tables/tableColumn.vue'
+import TableRow from './tables/tableRow.vue'
 import YoConfirm from './yoConfirm.vue'
 import Card from './card.vue'
 import CardHeader from './cardHeader.vue'
@@ -43,6 +46,9 @@ export const useComponents = (app: App) => {
   app.component('yo-dropdown', Dropdown)
   app.component('yo-select', Select)
   app.component('yo-option', Option)
+  app.component('yo-table', Table)
+  app.component('yo-table-column', TableColumn)
+  app.component('yo-table-row', TableRow)
   app.component('yo-confirm', YoConfirm)
   app.component('yo-card', Card)
   app.component('yo-card-header', CardHeader)
