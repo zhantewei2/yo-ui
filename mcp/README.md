@@ -27,6 +27,7 @@
 | `yo-dropdown` / `dropdown` | YoDropdown 下拉菜单组件 |
 | `yo-select` / `select` | YoSelect 选择器组件 |
 | `yo-option` / `option` | YoOption 选项组件 |
+| `yo-table` / `table` | YoTable 表格组件（横向滚动、左右固定列） |
 | `yo-switch` / `switch` | YoSwitch 开关组件 |
 | `yo-card` / `card` | YoCard 卡片组件 |
 | `yo-avatar` / `avatar` | YoAvatar 头像组件 |
@@ -49,11 +50,10 @@
 | `installation` | 安装与初始化 |
 | `component-guide` | 总指引 |
 
-## 安装
+## 外部项目使用
 
 ```bash
-cd packages/yo-ui/mcp
-npm install
+npx -y --package @voyo/yo-ui yo-ui-mcp
 ```
 
 ## 配置到 Trae IDE / Claude Desktop
@@ -63,11 +63,21 @@ npm install
   "mcpServers": {
     "yo-ui": {
       "command": "npx",
-      "args": [
-        "tsx",
-        "/absolute/path/to/packages/yo-ui/mcp/server.ts"
-      ]
+      "args": ["-y", "--package", "@voyo/yo-ui", "yo-ui-mcp"]
     }
   }
 }
 ```
+
+保存后重启 MCP 客户端。
+
+## 本地开发
+
+在仓库根目录执行：
+
+```bash
+npm install
+npm run yo-ui-mcp
+```
+
+`yo-ui-mcp` 会通过根包的 `bin` 指向编译后的 `mcp/dist/server.js`。

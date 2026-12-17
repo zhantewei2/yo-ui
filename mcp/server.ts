@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * @voyo/yo-ui MCP Server
  * Provides component and directive documentation lookup for AI agents.
@@ -42,6 +43,8 @@ const DOC_INDEX: Record<string, string> = {
   "select": "components/yo-select.md",
   "yo-option": "components/yo-option.md",
   "option": "components/yo-option.md",
+  "yo-table": "components/yo-table.md",
+  "table": "components/yo-table.md",
   "yo-switch": "components/yo-switch.md",
   "switch": "components/yo-switch.md",
   "yo-card": "components/yo-card.md",
@@ -149,6 +152,7 @@ server.tool(
 - yo-dropdown / dropdown: YoDropdown 下拉菜单
 - yo-select / select: YoSelect 选择器
 - yo-option / option: YoOption 选项
+- yo-table / table: YoTable 表格 (横向滚动、左右固定列)
 - yo-switch / switch: YoSwitch 开关
 - yo-card / card: YoCard 卡片
 - yo-avatar / avatar: YoAvatar 头像

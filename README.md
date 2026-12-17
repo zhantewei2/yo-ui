@@ -2,6 +2,49 @@
 
 Vue 3 UI component library.
 
+## MCP for AI Agents
+
+This repository includes a local MCP server that lets AI agents query the component, styling, installation, and directive documentation before writing code.
+
+Run the packaged executable directly:
+
+```bash
+npx -y --package @voyo/yo-ui yo-ui-mcp
+```
+
+Or add it to your MCP client (for example, Claude Desktop or Trae IDE):
+
+```json
+{
+  "mcpServers": {
+    "yo-ui": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package",
+        "@voyo/yo-ui",
+        "yo-ui-mcp"
+      ]
+    }
+  }
+}
+```
+
+Restart the MCP client after saving the configuration. For local development, run `npm install` once, then use `npm run yo-ui-mcp`; this compiles `mcp/server.ts` and starts the generated JavaScript.
+
+The server provides these tools:
+
+| Tool | Purpose |
+|------|---------|
+| `list_components` | List the component and directive documentation index |
+| `get_installation_guide` | Read installation and registration instructions |
+| `get_styles_guide` | Read style imports and theming instructions |
+| `get_component_doc(topic)` | Read a specific document, such as `yo-table`, `yo-select`, or `yo-btn` |
+
+Example prompt: `Use the yo-ui MCP server to read the YoTable documentation and create a table with fixed left and right columns.`
+
+See [mcp/README.md](mcp/README.md) for all supported topics.
+
 ## Installation
 
 ```bash
@@ -79,8 +122,11 @@ The pre-compiled `@voyo/yo-ui/style.css` is also exported for setups without a S
 | YoRippleRadio | `<yo-ripple-radio>` | Ripple radio wrapper |
 | YoSwitch | `<yo-switch>` | Switch toggle |
 | YoDropdown | `<yo-dropdown>` | Dropdown with positioning |
-| YoSelect | `<yo-select>` | Single-select picker |
+| YoSelect | `<yo-select>` | Single-select picker with optional filtering |
 | YoOption | `<yo-option>` | Option of YoSelect |
+| YoTable | `<yo-table>` | Data table with horizontal scrolling |
+| YoTableColumn | `<yo-table-column>` | Table column with left/right fixed support |
+| YoTableRow | `<yo-table-row>` | Data-driven table row |
 | YoModal | `<yo-modal>` | Modal dialog |
 | YoToast | `<yo-toast>` | Toast notifications |
 | YoSnack | `<yo-snack>` | Snackbar notifications |
