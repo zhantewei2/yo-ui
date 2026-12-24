@@ -9,6 +9,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/yo-checkbox', name: 'yo-checkbox', component: () => import('./pages/YoCheckboxPage.vue') },
   { path: '/yo-dropdown', name: 'yo-dropdown', component: () => import('./pages/YoDropdownPage.vue') },
   { path: '/yo-select', name: 'yo-select', component: () => import('./pages/YoSelectPage.vue') },
+  { path: '/yo-select-cascader', name: 'yo-select-cascader', component: () => import('./pages/YoSelectCascaderPage.vue') },
   { path: '/yo-table', name: 'yo-table', component: () => import('./pages/YoTablePage.vue') },
   { path: '/yo-modal', name: 'yo-modal', component: () => import('./pages/YoModalPage.vue') },
   { path: '/yo-toast', name: 'yo-toast', component: () => import('./pages/YoToastPage.vue') },

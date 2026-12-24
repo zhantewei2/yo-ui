@@ -9,7 +9,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    include: ['yo-select.spec.ts', 'yo-input.spec.ts', 'yo-drawer.spec.ts', 'yo-icon.spec.ts', 'yo-esc-close.spec.ts'],
+    include: ['yo-select.spec.ts', 'yo-input.spec.ts', 'yo-drawer.spec.ts', 'yo-icon.spec.ts', 'yo-esc-close.spec.ts', 'yo-select-cascader.spec.ts'],
     setupFiles: ['./vitest.setup.ts'],
   },
 })

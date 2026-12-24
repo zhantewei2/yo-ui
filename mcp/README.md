@@ -26,6 +26,7 @@
 | `yo-ripple-radio` / `ripple-radio` | YoRippleRadio 波纹单选圈组件 |
 | `yo-dropdown` / `dropdown` | YoDropdown 下拉菜单组件 |
 | `yo-select` / `select` | YoSelect 选择器组件 |
+| `yo-select-cascader` / `select-cascader` | YoSelectCascader 级联选择器组件 |
 | `yo-option` / `option` | YoOption 选项组件 |
 | `yo-table` / `table` | YoTable 表格组件（横向滚动、左右固定列） |
 | `yo-switch` / `switch` | YoSwitch 开关组件 |

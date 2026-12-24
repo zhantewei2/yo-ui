@@ -1,0 +1,151 @@
+@use "sass:map";
+@use "@voyo/new-core-style/lib/components-dep" as dep;
+@use "../_vars" as vars;
+
+.yo-select-cascader {
+  cursor: pointer;
+  min-width: 0;
+
+  .yo-input-appear ._input {
+    min-width: 0;
+    @include dep.Ellipsis();
+  }
+
+  ._input-suffix {
+    flex-shrink: 0;
+  }
+
+  &.__disabled {
+    cursor: not-allowed;
+    ._input {
+      color: var(--color-disabled-font);
+    }
+  }
+
+  .yo-input-appear[aria-expanded="true"] .yo-select-cascader-arrow-icon {
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+}
+
+.yo-select-cascader-suffix-holder {
+  position: relative;
+  width: map.get(vars.$yo-select-cascader, "suffix-size");
+  height: map.get(vars.$yo-select-cascader, "suffix-size");
+}
+
+.yo-select-cascader-suffix-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform map.get(vars.$yo-select-cascader, "duration") ease;
+}
+
+.yo-select-cascader-dropdown {
+  position: fixed;
+  width: max-content;
+  padding: map.get(vars.$yo-select-cascader, "popup-padding");
+  box-shadow: map.get(vars.$yo-select-cascader, "popup-shadow");
+  border-radius: var(--radius-large);
+  background: var(--color-bg);
+  border: 1px solid var(--color-after-border);
+  box-sizing: border-box;
+  z-index: map.get(vars.$yo-indexes, "dropdown");
+
+  @each $name, $size in vars.$yo-sizes {
+    &.__size-#{$name} {
+      font-size: $size;
+    }
+  }
+}
+
+.yo-select-cascader-columns {
+  display: flex;
+  align-items: flex-start;
+}
+
+.yo-select-cascader-column {
+  flex: 1;
+  min-width: map.get(vars.$yo-select-cascader, "column-min-width");
+  max-height: map.get(vars.$yo-select-cascader, "column-max-height");
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: map.get(vars.$yo-select-cascader, "item-space");
+  padding: map.get(vars.$yo-select-cascader, "list-padding");
+  border-right: 1px solid var(--color-after-border);
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.yo-select-cascader-item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: map.get(vars.$yo-select-cascader, "item-gap");
+  padding: map.get(vars.$yo-select-cascader, "item-padding");
+  border-radius: map.get(vars.$yo-select-cascader, "item-radius");
+  font-size: 1em;
+  color: var(--color-font-content);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background map.get(vars.$yo-select-cascader, "duration") ease, color map.get(vars.$yo-select-cascader, "duration") ease;
+
+  &.__active,
+  &.__selected {
+    color: var(--color-primary);
+  }
+
+  &.__selected {
+    font-weight: map.get(vars.$yo-select-cascader, "selected-weight");
+  }
+
+  &.__disabled {
+    color: var(--color-disabled-font);
+    cursor: not-allowed;
+    .yo-select-cascader-arrow {
+      border-color: var(--color-disabled-font);
+    }
+  }
+
+  &:not(.__disabled):hover {
+    background: var(--color-bg-hover);
+  }
+}
+
+.yo-select-cascader-label {
+  flex: 1;
+  min-width: 0;
+  @include dep.Ellipsis();
+}
+
+.yo-select-cascader-arrow {
+  flex-shrink: 0;
+  width: map.get(vars.$yo-select-cascader, "arrow-size");
+  height: map.get(vars.$yo-select-cascader, "arrow-size");
+  border-top: map.get(vars.$yo-select-cascader, "arrow-border-width") solid map.get(vars.$yo-select-cascader, "arrow-color");
+  border-right: map.get(vars.$yo-select-cascader, "arrow-border-width") solid map.get(vars.$yo-select-cascader, "arrow-color");
+  transform: rotate(45deg);
+}
+
+.yo-select-cascader-filter-list {
+  max-width: map.get(vars.$yo-select-cascader, "filter-max-width");
+  max-height: map.get(vars.$yo-select-cascader, "column-max-height");
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: map.get(vars.$yo-select-cascader, "item-space");
+  padding: map.get(vars.$yo-select-cascader, "list-padding");
+}
+
+.yo-select-cascader-empty {
+  padding: map.get(vars.$yo-select-cascader, "empty-padding");
+  font-size: 1em;
+  color: var(--color-font-des);
+  white-space: nowrap;
+}

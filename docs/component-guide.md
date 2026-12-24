@@ -20,6 +20,7 @@
 - [YoRippleRadio 波纹单选圈](./components/yo-ripple-radio.md)
 - [YoDropdown 下拉菜单](./components/yo-dropdown.md)
 - [YoSelect 选择器](./components/yo-select.md)
+- [YoSelectCascader 级联选择器](./components/yo-select-cascader.md)
 - [YoOption 选项](./components/yo-option.md)
 - [YoTable 表格](./components/yo-table.md)
 - [YoSwitch 开关](./components/yo-switch.md)
@@ -54,7 +55,7 @@
 包含常见的 UI 交互组件，支持主题色配置。
 
 - **基础组件**: YoBtn (按钮), YoImg (懒加载图片), YoCard (卡片), YoDivider (分割线), YoIcon (图标)
-- **表单组件**: YoInput (输入框), YoCheckbox (复选框), YoSwitch (开关), YoSelect (选择器), YoOption (选项)
+- **表单组件**: YoInput (输入框), YoCheckbox (复选框), YoSwitch (开关), YoSelect (选择器), YoSelectCascader (级联选择器), YoOption (选项)
 - **弹层组件**: YoModal (模态框), YoDrawer (抽屉), YoDropdown (下拉菜单)
 - **反馈组件**: YoToast (轻提示), YoSnack (通知条), YoConfirm (确认框), YoLoading (加载), YoEmpty (空状态)
 - **展示组件**: YoAvatar (头像), YoTag (标签), YoBadge (角标), YoTable (表格)

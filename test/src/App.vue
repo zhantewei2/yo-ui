@@ -37,6 +37,10 @@
           <i class="fa-solid fa-list"></i>
           <span>YoSelect</span>
         </RouterLink>
+        <RouterLink to="/yo-select-cascader" class="nav-item" active-class="active">
+          <i class="fa-solid fa-sitemap"></i>
+          <span>YoSelectCascader</span>
+        </RouterLink>
         <RouterLink to="/yo-table" class="nav-item" active-class="active">
           <i class="fa-solid fa-table"></i>
           <span>YoTable</span>

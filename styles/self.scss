@@ -175,8 +175,8 @@
     //scrollbar-width: thin;
     scrollbar-gutter: unset;
     &::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+      width: 3px;
+      height: 3px;
     }
     &::-webkit-scrollbar-thumb {
       background: var(--color-after-border);
@@ -188,8 +188,8 @@
 
   }@else {
     &::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
+      width: 3px;
+      height: 3px;
     }
     &::-webkit-scrollbar-thumb {
       background: rgba(0, 0, 0, 0.1);

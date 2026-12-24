@@ -9,6 +9,7 @@ import RippleRadio from './rippleRadio.vue'
 import CheckBox from './checkbox.vue'
 import Dropdown from './dropdown.vue'
 import Select from './select.vue'
+import SelectCascader from './selectCascader.vue'
 import Option from './option.vue'
 import Table from './tables/table.vue'
 import TableColumn from './tables/tableColumn.vue'
@@ -45,6 +46,7 @@ export const useComponents = (app: App) => {
   app.component('yo-checkbox', CheckBox)
   app.component('yo-dropdown', Dropdown)
   app.component('yo-select', Select)
+  app.component('yo-select-cascader', SelectCascader)
   app.component('yo-option', Option)
   app.component('yo-table', Table)
   app.component('yo-table-column', TableColumn)

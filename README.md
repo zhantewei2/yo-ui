@@ -123,6 +123,7 @@ The pre-compiled `@voyo/yo-ui/style.css` is also exported for setups without a S
 | YoSwitch | `<yo-switch>` | Switch toggle |
 | YoDropdown | `<yo-dropdown>` | Dropdown with positioning |
 | YoSelect | `<yo-select>` | Single-select picker with optional filtering |
+| YoSelectCascader | `<yo-select-cascader>` | Single-select cascader picker with optional filtering |
 | YoOption | `<yo-option>` | Option of YoSelect |
 | YoTable | `<yo-table>` | Data table with horizontal scrolling |
 | YoTableColumn | `<yo-table-column>` | Table column with left/right fixed support |

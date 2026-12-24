@@ -52,6 +52,7 @@ app.mount('#app')
 | `yo-checkbox` | component | YoCheckbox |
 | `yo-dropdown` | component | YoDropdown |
 | `yo-select` | component | YoSelect |
+| `yo-select-cascader` | component | YoSelectCascader |
 | `yo-option` | component | YoOption |
 | `yo-modal` | component | YoModal |
 | `yo-drawer` | component | YoDrawer |

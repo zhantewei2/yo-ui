@@ -12,7 +12,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DOCS_DIR = resolve(__dirname, "../docs");
+const DOCS_DIR = resolve(__dirname, "../../docs");
 
 const DOC_INDEX: Record<string, string> = {
   "component-guide": "component-guide.md",
@@ -41,6 +41,8 @@ const DOC_INDEX: Record<string, string> = {
   "dropdown": "components/yo-dropdown.md",
   "yo-select": "components/yo-select.md",
   "select": "components/yo-select.md",
+  "yo-select-cascader": "components/yo-select-cascader.md",
+  "select-cascader": "components/yo-select-cascader.md",
   "yo-option": "components/yo-option.md",
   "option": "components/yo-option.md",
   "yo-table": "components/yo-table.md",
@@ -88,7 +90,7 @@ function readDoc(filename: string): string {
 
 const server = new McpServer({
   name: "yo-ui",
-  version: "1.0.0",
+  version: "1.0.1",
 });
 
 // Tool 1: list_components - 返回总指引
@@ -151,6 +153,7 @@ server.tool(
 - yo-checkbox / checkbox: YoCheckbox 复选框
 - yo-dropdown / dropdown: YoDropdown 下拉菜单
 - yo-select / select: YoSelect 选择器
+- yo-select-cascader / select-cascader: YoSelectCascader 级联选择器 (单选、支持筛选)
 - yo-option / option: YoOption 选项
 - yo-table / table: YoTable 表格 (横向滚动、左右固定列)
 - yo-switch / switch: YoSwitch 开关

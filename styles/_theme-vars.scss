@@ -94,6 +94,26 @@ $yo-select: (
   popup-max-height: 300px,
 ) !default;
 
+$yo-select-cascader: (
+  popup-padding: .5rem,
+  popup-shadow: 0 2px 17px -8px var(--shadow-color-tabbar),
+  column-min-width: 136px,
+  column-max-height: 260px,
+  list-padding: .4rem,
+  item-space: 2px,
+  filter-max-width: 360px,
+  item-padding: .5em .8em,
+  item-gap: .5em,
+  item-radius: var(--radius-base),
+  selected-weight: 600,
+  arrow-size: 5px,
+  arrow-border-width: 1px,
+  arrow-color: var(--color-font-des),
+  suffix-size: 10px,
+  empty-padding: .5em .8em,
+  duration: .15s,
+) !default;
+
 $yo-option: (
   selected-weight: 600,
 ) !default;
