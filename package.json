@@ -1,6 +1,6 @@
 {
   "name": "@voyo/yo-ui",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Vue 3 UI component library",
   "license": "MIT",
   "type": "module",

@@ -2,6 +2,9 @@
   <div class="yo-input-wrapper" >
     <div class="_label" v-if="props.label">{{props.label}}</div>
     <div :class="['yo-input-appear',props.linearBorder?'__linear-border':'','__color-'+props.color,props.size?'__size-'+props.size:'']">
+      <span class="_input-prefix flex-center" v-if="state.usePrefix">
+        <slot name="prefix"></slot>
+      </span>
       <input
           :placeholder
           v-if="!props.asBtn"
@@ -42,6 +45,7 @@ import { YoIconClose } from "./yo-icon";
 let inputEl:HTMLInputElement;
 
 const state=reactive({
+  usePrefix: false,
   useSuffix: false
 })
 
@@ -67,6 +71,10 @@ const emits=defineEmits<{
 }>();
 
 const slots=useSlots();
+
+watch(()=>slots.prefix,(prefixFn:any)=>{
+  state.usePrefix=!!prefixFn;
+},{immediate:true})
 
 watch(()=>slots.suffix,(suffixFn:any)=>{
   state.useSuffix=!!suffixFn;

@@ -76,6 +76,9 @@
       color: var(--color-font-des);
     }
   }
+  ._input-prefix{
+    padding-right: map.get(vars.$yo-input, "prefix-gap");
+  }
   ._input-suffix{
     padding-left: 1em;
   }

@@ -42,4 +42,17 @@ describe('yo-input', () => {
     expect(w.find('[data-test="input-native"]').exists()).toBe(false)
     w.unmount()
   })
+
+  it('传入 prefix / suffix 插槽时渲染对应内容', () => {
+    const w = mount(Input, {
+      props: { modelValue: '' },
+      slots: { prefix: '前', suffix: '后' },
+    })
+    expect(w.find('._input-prefix').text()).toBe('前')
+    expect(w.find('._input-suffix').text()).toBe('后')
+    w.unmount()
+    const empty = mount(Input, { props: { modelValue: '' } })
+    expect(empty.find('._input-prefix').exists()).toBe(false)
+    empty.unmount()
+  })
 })

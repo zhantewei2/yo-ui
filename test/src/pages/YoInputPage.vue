@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <h1 class="page-title">YoInput 输入框</h1>
-    <p class="lead">支持 label / placeholder / v-model / suffix slot。</p>
+    <p class="lead">支持 label / placeholder / v-model / prefix / suffix slot。</p>
 
     <yo-card>
       <yo-card-header>基础用法</yo-card-header>
@@ -24,9 +24,12 @@
     </yo-card>
 
     <yo-card>
-      <yo-card-header>Suffix slot 演示</yo-card-header>
+      <yo-card-header>Prefix / Suffix slot 演示</yo-card-header>
       <div class="yo-card-body">
         <yo-input v-model="state.search" placeholder="搜索内容">
+          <template #prefix>
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </template>
           <template #suffix>
             <i class="fa-solid fa-magnifying-glass"></i>
           </template>

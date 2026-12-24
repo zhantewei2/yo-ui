@@ -8,6 +8,9 @@
 <yo-input v-model="value" label="姓名" placeholder="请输入" />
 
 <yo-input v-model="value" label="搜索">
+  <template #prefix>
+    <yo-icon-search01 />
+  </template>
   <template #suffix>
     <yo-btn size="small">搜索</yo-btn>
   </template>
@@ -73,7 +76,8 @@
 
 | Slot | 说明 |
 |---|---|
-| `suffix` | 后缀区域 |
+| `prefix` | 前缀区域（输入内容左侧） |
+| `suffix` | 后缀区域（清空按钮之后） |
 
 ## 方法
 
