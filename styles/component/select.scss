@@ -1,9 +1,18 @@
 @use "sass:map";
+@use "@voyo/new-core-style/lib/components-dep" as dep;
 @use "../_mixins" as util;
 @use "../_vars" as vars;
 
 .yo-select{
   cursor: pointer;
+  min-width: 0;
+  .yo-input-appear ._input{
+    min-width: 0;
+    @include dep.Ellipsis();
+  }
+  ._input-suffix{
+    flex-shrink: 0;
+  }
   &.__disabled{
     cursor: not-allowed;
     ._input{
@@ -22,6 +31,10 @@
   border-radius: var(--radius-large);
   z-index: map.get(vars.$yo-indexes, "dropdown");
   box-sizing: border-box;
+  .yo-dropdown-item{
+    display: block;
+    @include dep.Ellipsis();
+  }
   @include util.DropdownBg();
   @include util.CoarseFineAllBorder(var(--radius-large), false);
   // 尺寸跟随 select 的 size：item 行高/内边距均为 em，随 font-size 一起缩放

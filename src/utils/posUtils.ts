@@ -46,21 +46,21 @@ export const decideRect=(btn:HTMLElement,container:HTMLElement,pos:Pos, assignPo
     const btnRect=btn.getBoundingClientRect();
     let top,left,right,bottom;
     if(pos==="top"){
-        top= btnRect.top - containerHeight;
+        top= btnRect.top - containerHeight - distance;
         left= btnRect.left + (btnRect.width - containerWidth)/2;
-        top-=distance;
+        if(top < 0) top = btnRect.bottom + distance;
     }else if(pos==="left"){
-        left= btnRect.left - containerWidth;
+        left= btnRect.left - containerWidth - distance;
         top= btnRect.top + (btnRect.height - containerHeight)/2;
-        left-=distance;
+        if(left < 0) left = btnRect.right + distance;
     }else if(pos === "bottom"){
-        top= btnRect.bottom;
+        top= btnRect.bottom + distance;
         left= btnRect.left + (btnRect.width - containerWidth)/2;
-        top+=distance;
+        if(top + containerHeight > screenH) top = btnRect.top - containerHeight - distance;
     }else if(pos ==="right"){
-        left= btnRect.right;
+        left= btnRect.right + distance;
         top= btnRect.top + (btnRect.height -containerHeight)/2;
-        left+=distance;
+        if(left + containerWidth > screenW) left = btnRect.left - containerWidth - distance;
     }
     if(assignPos!=null){
         if(assignPos.x){
@@ -73,14 +73,8 @@ export const decideRect=(btn:HTMLElement,container:HTMLElement,pos:Pos, assignPo
         }
     }
 
-    if(top!=null && top<0) top=0;
-    if(bottom!=null && bottom> screenH) bottom= screenH;
-    if(top!=null && top + containerHeight > screenH) top= screenH - containerHeight;
-    if(bottom!=null && bottom - containerHeight < 0) bottom = 0 + containerHeight;
-    if(left!=null && left<0) left= 0;
-    if(left!=null && left + containerWidth > screenW) left= screenW - containerWidth;
-    if(right!=null && right>screenW) right=screenW;
-    if(right!=null && right - containerWidth <0) right = 0 +containerWidth;
+    if(top!=null) top = Math.max(0, Math.min(top, Math.max(0, screenH - containerHeight)));
+    if(left!=null) left = Math.max(0, Math.min(left, Math.max(0, screenW - containerWidth)));
 
     return {top,left,right,bottom};
 }
