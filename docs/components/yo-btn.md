@@ -13,6 +13,7 @@
 <yo-btn disabled>禁用</yo-btn>
 <yo-btn linear>渐变</yo-btn>
 <yo-btn linear dots>渐变圆点</yo-btn>
+<yo-btn dots>圆点</yo-btn>
 <yo-btn linear disabled>渐变禁用</yo-btn>
 <yo-btn icon><yo-icon-car /></yo-btn>
 <yo-btn :loading="saving">提交</yo-btn>
@@ -31,7 +32,7 @@
 | `loading` | `boolean` | `false` | 加载状态：显示 spinner 并禁用按钮 |
 | `disabled` | `boolean` | `false` | 禁用状态 |
 | `linear` | `boolean` | `false` | 渐变按钮：`color` 不生效，改用 `--yo-btn-linear-*` 渐变（primary → secondary，45deg），禁用时回退为禁用灰 |
-| `dots` | `boolean` | `false` | 散状圆点纹理：需配合 `linear`，在渐变上叠加圆点网格（颜色/尺寸/间距走 `--yo-btn-linear-dot-*`） |
+| `dots` | `boolean` | `false` | 散状圆点纹理：可单独用（叠在 `color` 底色上）或配合 `linear`，颜色/尺寸/间距走 `--yo-btn-dots-color` / `--yo-btn-dots-size` / `--yo-btn-dots-gap`（默认半透明白点，浅色底按钮可自行覆盖 `--yo-btn-dots-color`） |
 
 ## Slots
 

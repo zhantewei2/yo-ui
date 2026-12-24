@@ -50,6 +50,11 @@
           <yo-btn linear @click="onClick">linear 纯渐变</yo-btn>
           <yo-btn linear dots round @click="onClick">linear dots round</yo-btn>
           <yo-btn linear dots :disabled="state.disabled" @click="onClick">linear disabled</yo-btn>
+        </div>
+        <div class="variant-row">
+          <yo-btn dots @click="onClick">dots 默认</yo-btn>
+          <yo-btn dots color="primary" @click="onClick">dots primary</yo-btn>
+          <yo-btn dots style="--yo-btn-dots-color: rgba(0, 0, 0, .2)" color="primary" type="candy" @click="onClick">dots candy</yo-btn>
           <label class="check">
             <input type="checkbox" v-model="state.disabled" />
             禁用

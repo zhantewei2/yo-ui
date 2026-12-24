@@ -4,7 +4,7 @@
     props.block? 'voyo-btn-block':'',
     'voyo-btn-'+props.type,
     props.linear? '__linear':'__'+props.color,
-    props.linear && props.dots? '__dots':'',
+    props.dots? '__dots':'',
     (props.icon? 'voyo-btn-icon-size-':'voyo-btn-size-')+props.size,
     props.round? '__round':'',
   ]" v-voyo-ripple="{disabled: props.disabled}"

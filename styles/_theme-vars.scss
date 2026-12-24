@@ -40,9 +40,11 @@ $yo-btn: (
     from: var(--color-primary),
     to: var(--color-primary2),
     font: var(--color-primary-font),
-    dot: rgba(#fff, .3),
-    dot-size: 1px,
-    dot-gap: 8px,
+  ),
+  dots: (
+    color: rgba(#fff, .3),
+    size: 1px,
+    gap: 8px,
   ),
   dark: (
     bg: #111,

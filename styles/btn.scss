@@ -15,9 +15,6 @@
   --yo-btn-linear-from: #{map.get(vars.$yo-btn, "linear", "from")};
   --yo-btn-linear-to: #{map.get(vars.$yo-btn, "linear", "to")};
   --yo-btn-linear-font: #{map.get(vars.$yo-btn, "linear", "font")};
-  --yo-btn-linear-dot: #{map.get(vars.$yo-btn, "linear", "dot")};
-  --yo-btn-linear-dot-size: #{map.get(vars.$yo-btn, "linear", "dot-size")};
-  --yo-btn-linear-dot-gap: #{map.get(vars.$yo-btn, "linear", "dot-gap")};
   background-image: linear-gradient(var(--yo-btn-linear-deg), var(--yo-btn-linear-from), var(--yo-btn-linear-to));
   color: var(--yo-btn-linear-font);
 
@@ -29,8 +26,12 @@
     }
   }
 }
-// 散状圆点：dots 开关，叠在渐变上的圆点网格
-.voyo-btn.__linear.__dots{
+// 散状圆点：dots 开关，独立叠加圆点网格，可单独用也可配合 linear
+.voyo-btn.__dots{
+  --yo-btn-dots-color: #{map.get(vars.$yo-btn, "dots", "color")};
+  --yo-btn-dots-size: #{map.get(vars.$yo-btn, "dots", "size")};
+  --yo-btn-dots-gap: #{map.get(vars.$yo-btn, "dots", "gap")};
+
   &::after{
     content: "";
     position: absolute;
@@ -38,8 +39,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: radial-gradient(var(--yo-btn-linear-dot) var(--yo-btn-linear-dot-size), transparent 0);
-    background-size: var(--yo-btn-linear-dot-gap) var(--yo-btn-linear-dot-gap);
+    background-image: radial-gradient(var(--yo-btn-dots-color) var(--yo-btn-dots-size), transparent 0);
+    background-size: var(--yo-btn-dots-gap) var(--yo-btn-dots-gap);
   }
 }
 
